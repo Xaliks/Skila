@@ -1,0 +1,25 @@
+const { Permissions } = require("discord.js");
+
+module.exports = async (message) => {
+	if (!message.guild || message.author.bot) return;
+	if (
+		!message.channel.permissionsFor(bot.user.id).has(Permissions.FLAGS.SEND_MESSAGES) &&
+		!message.channel.permissionsFor(bot.user.id).has(Permissions.FLAGS.ADMINISTRATOR)
+	)
+		return;
+
+	if (!message.member.cache)
+		message.member.cache = await bot.database.member.findOne({ id: message.guild.id, guildId: message.guild.id });
+	if (!message.guild.cache) message.guild.cache = await bot.database.guild.findOne({ id: message.guild.id });
+
+	const prefix = message.content.match(new RegExp(`^(<@!?${bot.user.id}>|${message.guild.cache.prefix})`))?.[0];
+	if (!prefix) return;
+
+	const args = message.content.slice(prefix.length).trim().split(/ +/g);
+	const commandName = args.shift().toLowerCase();
+	const command = bot.commands.find(
+		(command) => command.help.name === commandName || command.help.aliases?.includes(commandName),
+	);
+
+	if (command) bot.emit("commandCreate", message, args, command);
+};
