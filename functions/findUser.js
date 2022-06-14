@@ -1,11 +1,16 @@
 module.exports = async (message, query, returnAuthor = false) => {
-	if (!query && returnAuthor) return [message.member, message.author];
-	let member = message.mentions.members.first();
+	if (!query) {
+		if (returnAuthor) return [message.member, message.author];
+		return;
+	}
 
-	if (!member && query) {
-		if (/\d{16,18}/.test(query)) {
+	let member = message.mentions.members.first();
+	if (!member) {
+		query = query.replace(/@/g, "");
+
+		if (/\d{17,19}/.test(query)) {
 			member = await message.guild.members
-				.fetch({ user: query.match(/\d{16,18}/)[0], force: true, withPresences: true })
+				.fetch({ user: query.match(/\d{17,19}/)[0], force: true, withPresences: true })
 				.then((colection) => (colection.get ? undefined : colection));
 		} else if (/\S+#\d{4}$/.test(query)) {
 			member = await message.guild.members
