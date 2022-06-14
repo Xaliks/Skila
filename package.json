@@ -1,4 +1,8 @@
 {
+	"name": "skila",
+	"description": "Discord бот",
+	"version": "0.1.0-beta",
+	"author": "Xaliks",
 	"scripts": {
 		"install": "pm2 start bot.js --name Skila",
 		"reload": "pm2 reload Skila --force && pm2 reset Skila",

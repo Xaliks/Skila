@@ -1,4 +1,5 @@
 const { Embed, Util } = require("discord.js");
+const { version } = require("../../package.json");
 
 module.exports.run = async (message, args) => {
 	message.reply({
@@ -14,7 +15,8 @@ module.exports.run = async (message, args) => {
 					iconURL: bot.user.displayAvatarURL(),
 				})
 				.setDescription(
-					`**[Пригласить меня](${bot.generateInvite({ scopes: ["bot"], permissions: 3230976n })})**
+					`**Версия: \`${version}\`**
+**[Пригласить меня](${bot.generateInvite({ scopes: ["bot"], permissions: 3230976n })})**
 **Разработчик: \`${Util.escapeMarkdown(await bot.users.fetch(process.env.BOT_OWNER).then((dev) => dev.tag))}\`**`,
 				)
 				.addField(
