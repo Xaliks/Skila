@@ -57,7 +57,7 @@ module.exports.run = async (message, args) => {
 			},
 			{
 				name: "Участников в ветке",
-				value: channel.memberCount.toString(),
+				value: Intl.NumberFormat("ru-RU").format(channel.memberCount),
 				inline: true,
 			},
 			{
