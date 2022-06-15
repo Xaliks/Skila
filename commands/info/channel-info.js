@@ -78,6 +78,7 @@ module.exports.run = async (message, args) => {
 	if (channel.createdTimestamp) {
 		embed.addField("Канал создан", `<t:${parseInt(channel.createdTimestamp / 1000)}:R>`, false);
 	} else embed.addField("Канал создан", "[Неизвестно](https://i.imgur.com/mEfvjJi.png)", false);
+
 	message.reply({ embeds: [embed] });
 };
 

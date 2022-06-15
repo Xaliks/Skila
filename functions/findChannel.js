@@ -13,7 +13,7 @@ module.exports = async (message, query, returnAuthorChannel = false) => {
 		return await message.guild.channels.fetch(query.match(/\d{17,19}/)[0], { force: true });
 	} else {
 		return message.guild.channels.cache.find((channel) => {
-			return channel.name.toLocaleLowerCase() === query.toLocaleLowerCase();
+			return channel.name.toLocaleLowerCase().startWith(query.toLocaleLowerCase());
 		});
 	}
 };
