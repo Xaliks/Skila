@@ -1,4 +1,4 @@
-const { Embed, Util } = require("discord.js");
+const { Embed, escapeMarkdown, Constants } = require("discord.js");
 const channelTypes = require("../../data/channelTypes");
 const regions = require("../../data/regions.json");
 
@@ -10,7 +10,7 @@ module.exports.run = async (message, args) => {
 		.addFields([
 			{
 				name: "Название",
-				value: Util.escapeMarkdown(channel.name),
+				value: escapeMarkdown(channel.name),
 				inline: true,
 			},
 			{
@@ -27,26 +27,52 @@ module.exports.run = async (message, args) => {
 		embed.addField("Медленный режим", bot.functions.time(channel.rateLimitPerUser * 1000), true);
 	}
 
-	if (channel.type.toLowerCase().includes("voice")) {
-		embed.addField("Битрейт", `${channel.bitrate / 1000}kbps`, true);
-		embed.addField("Регион", regions[channel.rtcRegion] || "Автоматический", true);
+	if (Constants.VoiceBasedChannelTypes.includes(channel.type)) {
+		embed.addFields([
+			{
+				name: "Битрейт",
+				value: `${channel.bitrate / 1000}kbps`,
+				inline: true,
+			},
+			{
+				name: "Регион",
+				value: regions[channel.rtcRegion] || "Автоматический",
+				inline: true,
+			},
+		]);
 
 		if (channel.userLimit) embed.addField("Лимит участников", channel.userLimit.toString(), true);
 		if (channel.members.size) embed.addField("Участников в канале", channel.members.size.toString(), true);
 	}
 
-	if (channel.type.toLowerCase().includes("thread")) {
+	const parentChannel = message.guild.channels.cache.get(channel.parentId);
+	if (Constants.ThreadChannelTypes.includes(channel.type)) {
 		const owner = await bot.users.fetch(channel.ownerId).catch(() => null);
 
-		embed.addField("Архивирован", channel.archived ? "`✅` Да" : "`❌` Нет", true);
-		embed.addField("Участников в ветке", channel.memberCount.toString(), true);
-		embed.addField("Создатель", Util.escapeMarkdown(owner?.tag || "Неизвестно"), true);
-	}
-
-	if (channel.parentId) {
-		const parent = message.guild.channels.cache.get(channel.parentId);
-
-		embed.addField("Категория", `${channelTypes.emojis[parent.type]} ${Util.escapeMarkdown(parent.name)}`, false);
+		embed.addFields([
+			{
+				name: "Архивирован",
+				value: channel.archived ? "`✅` Да" : "`❌` Нет",
+				inline: true,
+			},
+			{
+				name: "Участников в ветке",
+				value: channel.memberCount.toString(),
+				inline: true,
+			},
+			{
+				name: "Создатель",
+				value: escapeMarkdown(owner?.tag || "Неизвестно"),
+				inline: true,
+			},
+			{
+				name: "Основной канал",
+				value: `${channelTypes.emojis[parentChannel.type]} ${escapeMarkdown(parentChannel.name)}`,
+				inline: false,
+			},
+		]);
+	} else if (parentChannel) {
+		embed.addField("Категория", `${channelTypes.emojis[parentChannel.type]} ${escapeMarkdown(parentChannel.name)}`, false);
 	}
 
 	if (channel.createdTimestamp) {

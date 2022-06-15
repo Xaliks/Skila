@@ -2,17 +2,20 @@ const Discord = require("discord.js");
 const { readdirSync } = require("fs");
 const { connect, connection } = require("mongoose");
 
-class Embed extends Discord.MessageEmbed {
-	constructor(data = {}, skipValidation = false) {
-		super(data, skipValidation);
+class Embed extends Discord.EmbedBuilder {
+	constructor(data = {}) {
+		super(data);
 
-		this.color = Discord.Util.resolveColor("color" in data ? data.color : "303136");
-		this.timestamp = new Date("timestamp" in data ? data.timestamp : Date.now()).getTime();
+		this.data.color = Discord.resolveColor("color" in data ? data.color : "2f3136");
+		this.data.timestamp = new Date("timestamp" in data ? data.timestamp : Date.now()).toISOString();
 	}
 
 	setColor(color) {
-		this.color = Discord.Util.resolveColor(color || "303136");
-		return this;
+		return super.setColor(Discord.resolveColor(color || "2f3136"));
+	}
+
+	addField(name, value, inline = true) {
+		return super.addFields([{ name, value, inline }]);
 	}
 }
 class Logger {

@@ -1,4 +1,4 @@
-const { Embed, MessageButton } = require("discord.js");
+const { Embed, ButtonBuilder, ButtonStyle } = require("discord.js");
 
 module.exports.run = async (message, args) => {
 	const [member, user] = await bot.functions.findUser(message, args.join(" "), true);
@@ -8,7 +8,7 @@ module.exports.run = async (message, args) => {
 		embeds: [
 			new Embed()
 				.setAuthor({
-					name: user.tag + member?.nickname ? ` (${member.nickname})` : "",
+					name: user.tag + (member?.nickname ? ` (${member.nickname})` : ""),
 					iconURL: user.displayAvatarURL({ dynamic: true }),
 				})
 				.setDescription(
@@ -22,8 +22,8 @@ module.exports.run = async (message, args) => {
 			{
 				type: 1,
 				components: formats.map((format) =>
-					new MessageButton()
-						.setStyle("LINK")
+					new ButtonBuilder()
+						.setStyle(ButtonStyle.Link)
 						.setLabel(format.toUpperCase())
 						.setURL(user.displayAvatarURL({ format, size: 2048 })),
 				),

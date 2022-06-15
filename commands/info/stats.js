@@ -1,4 +1,4 @@
-const { Embed, Util } = require("discord.js");
+const { Embed, escapeMarkdown } = require("discord.js");
 const { version } = require("../../package.json");
 
 module.exports.run = async (message, args) => {
@@ -16,8 +16,8 @@ module.exports.run = async (message, args) => {
 				})
 				.setDescription(
 					`**Версия: \`${version}\`**
-**[Пригласить меня](${bot.generateInvite({ scopes: ["bot"], permissions: 3230976n })})**
-**Разработчик: \`${Util.escapeMarkdown(await bot.users.fetch(process.env.BOT_OWNER).then((dev) => dev.tag))}\`**`,
+**Разработчик: \`${escapeMarkdown(await bot.users.fetch(process.env.BOT_OWNER).then((dev) => dev.tag))}\`**
+**[Пригласить меня](${bot.generateInvite({ scopes: ["bot"], permissions: 3230976n })})**`,
 				)
 				.addField(
 					"Статистика",

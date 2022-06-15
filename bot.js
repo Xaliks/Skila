@@ -1,15 +1,20 @@
 require("dotenv").config();
 
-const { Client, Intents } = require("discord.js");
+const { Client, GatewayIntentBits, Options } = require("discord.js");
 
 global.bot = new Client({
 	intents: [
-		Intents.FLAGS.GUILDS,
-		Intents.FLAGS.GUILD_MESSAGES,
-		Intents.FLAGS.GUILD_MEMBERS,
-		Intents.FLAGS.GUILD_PRESENCES,
-		Intents.FLAGS.GUILD_VOICE_STATES,
+		GatewayIntentBits.Guilds,
+		GatewayIntentBits.GuildMessages,
+		GatewayIntentBits.GuildMembers,
+		GatewayIntentBits.GuildPresences,
+		GatewayIntentBits.GuildVoiceStates,
+		GatewayIntentBits.MessageContent,
 	],
+	makeCache: Options.cacheWithLimits({
+		...Options.defaultMakeCacheSettings,
+		MessageManager: 2,
+	}),
 	ws: {
 		properties: {
 			$browser: "Discord Android",

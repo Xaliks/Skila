@@ -1,11 +1,11 @@
-const { Embed, Constants } = require("discord.js");
+const { Embed, ChannelType } = require("discord.js");
 const emojis = require("../../data/emojis.json");
 const verificationLevels = {
-	NONE: "Отсутствует (0)",
-	LOW: "Низкий (1)",
-	MEDIUM: "Средний (2)",
-	HIGH: "Высокий (╯°□°）╯︵  ┻━┻ (3)",
-	VERY_HIGH: "Очень высокий ┻━┻ミヽ(ಠ益ಠ)ノ彡┻━┻ (4)",
+	0: "Отсутствует (0)",
+	1: "Низкий (1)",
+	2: "Средний (2)",
+	3: "Высокий (╯°□°）╯︵  ┻━┻ (3)",
+	4: "Очень высокий ┻━┻ミヽ(ಠ益ಠ)ノ彡┻━┻ (4)",
 };
 
 module.exports.run = async (message, args) => {
@@ -57,25 +57,25 @@ ${emojis.moderationLevel} Уровень верификации: **\`${verificat
 			true,
 		)
 		.addField(
-			`Каналы [\`${channels.filter((c) => c.type != "GUILD_CATEGORY").size}\`]`,
-			`> ${emojis.category_channel} Категорий **\`${channels.filter((c) => c.type === "GUILD_CATEGORY").size}\`**
-> ${emojis.text_channel} Текстовых каналов **\`${channels.filter((c) => c.type === "GUILD_TEXT").size}\`**
-> ${emojis.voice_channel} Голосовых каналов **\`${channels.filter((c) => c.type === "GUILD_VOICE").size}\`**
-> ${emojis.news_channel} Новостных каналов **\`${channels.filter((c) => c.type === "GUILD_NEWS").size}\`**
-> ${emojis.stage_channel} Трибун **\`${channels.filter((c) => c.type === "GUILD_STAGE_VOICE").size}\`**`,
+			`Каналы [\`${channels.filter((c) => c.type != ChannelType.GuildCategory).size}\`]`,
+			`> ${emojis.category_channel} Категорий **\`${channels.filter((c) => c.type === ChannelType.GuildCategory).size}\`**
+> ${emojis.text_channel} Текстовых каналов **\`${channels.filter((c) => c.type === ChannelType.GuildText).size}\`**
+> ${emojis.voice_channel} Голосовых каналов **\`${channels.filter((c) => c.type === ChannelType.GuildVoice).size}\`**
+> ${emojis.news_channel} Новостных каналов **\`${channels.filter((c) => c.type === ChannelType.GuildNews).size}\`**
+> ${emojis.stage_channel} Трибун **\`${channels.filter((c) => c.type === ChannelType.GuildStageVoice).size}\`**`,
 			false,
 		)
 		.setFooter({ text: `ID: ${message.guild.id}` });
 
 	if (message.guild.systemChannelId)
-		embed.description += `\n${emojis.text_channel} Системный канал: <#${message.guild.systemChannelId}>`;
+		embed.data.description += `\n${emojis.text_channel} Системный канал: <#${message.guild.systemChannelId}>`;
 	if (message.guild.afkChannelId)
-		embed.description += `\n${emojis.voice_channel} AFK-канал: <#${message.guild.afkChannelId}>`;
+		embed.data.description += `\n${emojis.voice_channel} AFK-канал: <#${message.guild.afkChannelId}>`;
 
 	if (message.guild.premiumSubscriptionCount > 0)
 		embed.addField(
 			"Буст",
-			`${emojis.boost_12} Уровень буста: **\`${Constants.PremiumTiers[message.guild.premiumTier]}\`**
+			`${emojis.boost_12} Уровень буста: **\`${message.guild.premiumTier}\`**
 ${emojis.boost} Кол-во бустов: **\`${message.guild.premiumSubscriptionCount}\`**`,
 			false,
 		);

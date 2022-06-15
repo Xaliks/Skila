@@ -1,19 +1,22 @@
-const { Permissions, WebhookClient, Embed } = require("discord.js");
-const permissions = require("../data/permissions.json");
+const { WebhookClient, Embed } = require("discord.js");
+const permissions = require("../data/permissions");
 
 const commandLog = new WebhookClient({ url: process.env.BOT_SERVER_WEBHOOK_COMMANDS });
 
 module.exports = async (message, args, command) => {
-	commandLog.send({
+	/* https://github.com/discordjs/discord.js/pull/8038 commandLog.send({
 		embeds: [
 			new Embed()
 				.setAuthor({ name: message.author.tag, iconURL: message.author.displayAvatarURL({ dynamic: true }) })
 				.setTitle(message.guild.name)
 				.setThumbnail(message.guild.iconURL({ dynamic: true }))
 				.setDescription(`\`\`\`${message.content}\`\`\``)
-				.addField("Канал", `**\`${message.channel.name}\`** / \`${message.channel.id}\``),
+				.addFields([{
+					name: "Канал",
+					value: `**\`${message.channel.name}\`** / \`${message.channel.id}\``
+				}]),
 		],
-	});
+	}); */
 
 	if (message.author.id != process.env.BOT_OWNER) {
 		if (command.help.category === "owner") return;
@@ -39,8 +42,8 @@ module.exports = async (message, args, command) => {
 		if (command.help.userPerms) {
 			const neededPerms = command.help.userPerms.filter((perm) => {
 				return (
-					!message.channel.permissionsFor(message.author.id).has(Permissions.FLAGS[perm]) &&
-					!message.channel.permissionsFor(message.author.id).has(Permissions.FLAGS.ADMINISTRATOR)
+					!message.channel.permissionsFor(message.author.id).has(permissions.Flags[perm]) &&
+					!message.channel.permissionsFor(message.author.id).has(permissions.Flags.Administrator)
 				);
 			});
 
@@ -59,8 +62,8 @@ module.exports = async (message, args, command) => {
 	if (command.help.botPerms) {
 		const neededPerms = command.help.botPerms.filter((perm) => {
 			return (
-				!message.channel.permissionsFor(bot.user.id).has(Permissions.FLAGS[perm]) &&
-				!message.channel.permissionsFor(bot.user.id).has(Permissions.FLAGS.ADMINISTRATOR)
+				!message.channel.permissionsFor(bot.user.id).has(permissions.Flags[perm]) &&
+				!message.channel.permissionsFor(bot.user.id).has(permissions.Flags.Administrator)
 			);
 		});
 

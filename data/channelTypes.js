@@ -1,28 +1,42 @@
 const emojis = require("./emojis.json");
+const { ChannelType } = require("discord.js");
+
+const channelTypes = {
+	GuildText: "Текстовый канал",
+	DM: "Личные сообщения",
+	GuildVoice: "Голосовой канал",
+	GroupDM: "Группа",
+	GuildCategory: "Категория",
+	GuildNews: "Новостной канал",
+	GuildNewsThread: "Ветка в новостном канале",
+	GuildPublicThread: "Публичная ветка",
+	GuildPrivateThread: "Приватная ветка",
+	GuildStageVoice: "Трибуна",
+	GuildDirectory: "Guild Hub",
+	GuildForum: "Форум",
+};
+const channelEmojis = {
+	GuildText: emojis.text_channel,
+	DM: emojis.text_channel,
+	GuildVoice: emojis.voice_channel,
+	GroupDM: emojis.text_channel,
+	GuildCategory: emojis.category_channel,
+	GuildNews: emojis.news_channel,
+	GuildNewsThread: emojis.news_thread_channel,
+	GuildPublicThread: emojis.public_thread_channel,
+	GuildPrivateThread: emojis.private_thread_channel,
+	GuildStageVoice: emojis.stage_channel,
+	GuildDirectory: emojis.news_channel,
+	GuildForum: emojis.forum_channel,
+};
+
+for (const channelType in ChannelType) {
+	if (!(channelType in channelTypes)) channelTypes[channelType] = channelTypes[ChannelType[channelType]];
+	if (!(channelType in channelEmojis)) channelEmojis[channelType] = channelEmojis[ChannelType[channelType]];
+}
 
 module.exports = {
-	GUILD_TEXT: "Текстовый канал",
-	DM: "Личные сообщения",
-	GUILD_VOICE: "Голосовой канал",
-	GUILD_NEWS: "Новостной канал",
-	GUILD_NEWS_THREAD: "Ветка",
-	GUILD_CATEGORY: "Категория",
-	GUILD_PUBLIC_THREAD: "Публичная ветка",
-	GUILD_PRIVATE_THREAD: "Приватная ветка",
-	GUILD_STAGE_VOICE: "Трибуна",
-	GUILD_DIRECTORY: "Guild Hub",
-	GUILD_FORUM: "Форум",
-	emojis: {
-		GUILD_TEXT: emojis.text_channel,
-		DM: emojis.text_channel,
-		GUILD_VOICE: emojis.voice_channel,
-		GUILD_NEWS: emojis.news_channel,
-		GUILD_CATEGORY: emojis.category_channel,
-		GUILD_NEWS_THREAD: emojis.news_thread_channel,
-		GUILD_PUBLIC_THREAD: emojis.public_thread_channel,
-		GUILD_PRIVATE_THREAD: emojis.private_thread_channel,
-		GUILD_STAGE_VOICE: emojis.stage_channel,
-		GUILD_DIRECTORY: emojis.news_channel,
-		GUILD_FORUM: emojis.forum_channel,
-	},
+	...channelTypes,
+	emojis: channelEmojis,
+	Flags: ChannelType,
 };

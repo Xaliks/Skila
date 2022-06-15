@@ -43,5 +43,5 @@ module.exports.help = {
 	usage: ["[Новый префикс/reset]"],
 	category: "settings",
 	examples: [["!", "Изменить префикс на `!`"]],
-	userPerms: ["MANAGE_GUILD"],
+	userPerms: ["ManageGuild"],
 };

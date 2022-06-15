@@ -1,10 +1,10 @@
-const { Permissions } = require("discord.js");
+const { PermissionFlagsBits } = require("discord.js");
 
 module.exports = async (message) => {
 	if (!message.guild || message.author.bot) return;
 	if (
-		!message.channel.permissionsFor(bot.user.id).has(Permissions.FLAGS.SEND_MESSAGES) &&
-		!message.channel.permissionsFor(bot.user.id).has(Permissions.FLAGS.ADMINISTRATOR)
+		!message.channel.permissionsFor(bot.user.id).has(PermissionFlagsBits.SendMessages) &&
+		!message.channel.permissionsFor(bot.user.id).has(PermissionFlagsBits.Administrator)
 	)
 		return;
 

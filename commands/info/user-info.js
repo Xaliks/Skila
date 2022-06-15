@@ -1,7 +1,7 @@
-const { Embed, Util } = require("discord.js");
-const badges = require("../../data/badges.json");
+const { Embed, escapeMarkdown } = require("discord.js");
+const badges = require("../../data/badges");
 const emojis = require("../../data/emojis.json");
-const activityTypes = require("../../data/activityTypes.json");
+const activityTypes = require("../../data/activityTypes");
 
 module.exports.run = async (message, args) => {
 	const [member, user] = await bot.functions.findUser(message, args.join(" "), true);
@@ -12,20 +12,22 @@ module.exports.run = async (message, args) => {
 		.setDescription(`**[Аватар](${user.displayAvatarURL({ dynamic: true })})**`)
 		.setFooter({ text: `ID: ${user.id}` });
 
-	if (user.banner) embed.description += ` | **[Баннер](${user.bannerURL({ dynamic: true, size: 2048 })})**`;
-	if (member?.avatar) embed.description += ` | **[Серверный аватар](${member.avatarURL({ dynamic: true, size: 2048 })})**`;
+	if (user.banner) embed.data.description += ` | **[Баннер](${user.bannerURL({ dynamic: true, size: 2048 })})**`;
+	if (member?.avatar)
+		embed.data.description += ` | **[Серверный аватар](${member.avatarURL({ dynamic: true, size: 2048 })})**`;
 
-	if (!user.bot && user.flags?.bitfield)
-		embed.description += `\n${user.flags
+	if (!user.bot && user.flags?.bitfield) {
+		embed.data.description += `\n${user.flags
 			.toArray()
 			.map((flag) => badges[flag])
 			.join(" ")}`;
+	}
 
 	if (member) {
-		embed.description += "\n";
+		embed.data.description += "\n";
 		if (Object.keys(member.presence?.clientStatus || {}).length) {
 			for (const clientStatus in member.presence.clientStatus) {
-				embed.description +=
+				embed.data.description +=
 					emojis[member.presence.clientStatus[clientStatus]] +
 					{ desktop: "Компьютер", web: "Веб-сайт", mobile: "Мобильное приложение" }[clientStatus];
 			}
@@ -35,13 +37,13 @@ module.exports.run = async (message, args) => {
 				if (activity.id === "custom") {
 					embed.addField(
 						"Пользовательский статус",
-						(activity.emoji?.toString() || "") + Util.escapeMarkdown(activity.state?.trim() || ""),
+						(activity.emoji?.toString() || "") + escapeMarkdown(activity.state?.trim() || ""),
 					);
-				} else activities.push(`${activityTypes[activity.type]} **${Util.escapeMarkdown(activity.name.trim())}**`);
+				} else activities.push(`${activityTypes[activity.type]} **${escapeMarkdown(activity.name.trim())}**`);
 			}
 
 			if (activities.length) embed.addField("Активность", activities.join("\n"));
-		} else embed.description += `${emojis.offline}Оффлайн`;
+		} else embed.data.description += `${emojis.offline}Оффлайн`;
 
 		if (member.roles.cache.size > 1) {
 			const roles = member.roles.cache
