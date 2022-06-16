@@ -11,11 +11,11 @@ module.exports = async (message, query, returnAuthor = false) => {
 		if (/\d{17,19}/.test(query)) {
 			member = await message.guild.members
 				.fetch({ user: query.match(/\d{17,19}/)[0], force: true, withPresences: true })
-				.then((colection) => (colection.get ? undefined : colection));
+				.then((collection) => (collection.get ? undefined : collection));
 		} else if (/\S+#\d{4}$/.test(query)) {
 			member = await message.guild.members
 				.fetch({ force: true, withPresences: true })
-				.then((colection) => colection.find((member) => member.user.tag.toLowerCase() === query.toLowerCase()));
+				.then((collection) => collection.find((member) => member.user.tag.toLowerCase() === query.toLowerCase()));
 		} else {
 			member = await message.guild.members
 				.fetch({ query, limit: 1, force: true, withPresences: true })

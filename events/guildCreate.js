@@ -24,7 +24,7 @@ ${emojis.serverOwner} Владелец: **\`${owner ? owner.tag : "Не найд
 > ${emojis.text_channel} Текстовых каналов **\`${guild.channels.cache.filter((c) => c.type === "GUILD_TEXT").size}\`**
 > ${emojis.voice_channel} Голосовых каналов **\`${guild.channels.cache.filter((c) => c.type === "GUILD_VOICE").size}\`**
 
-> Cоздан **<t:${parseInt(guild.createdTimestamp / 1000)}:R>**`
+> Создан **<t:${parseInt(guild.createdTimestamp / 1000)}:R>**`
 }])
 				.setFooter({ text: `Сейчас серверов: ${bot.guilds.cache.size}` }),
 		],

@@ -4,7 +4,7 @@ module.exports = {
 	CreateInstantInvite: "Создавать приглашения",
 	KickMembers: "Выгонять участников",
 	BanMembers: "Банить участников",
-	Administator: "Администратор",
+	Administrator: "Администратор",
 	ManageChannels: "Управлять каналами",
 	ManageGuild: "Управлять сервером",
 	AddReactions: "Добавлять реакции",
