@@ -68,9 +68,18 @@ ${emojis.moderationLevel} Уровень верификации: **\`${verificat
 		.setFooter({ text: `ID: ${message.guild.id}` });
 
 	if (message.guild.systemChannelId)
-		embed.data.description += `\n${emojis.text_channel} Системный канал: <#${message.guild.systemChannelId}>`;
+		embed.data.description += `\n> ${emojis.text_channel} Системный канал: <#${message.guild.systemChannelId}>`;
 	if (message.guild.afkChannelId)
-		embed.data.description += `\n${emojis.voice_channel} AFK-канал: <#${message.guild.afkChannelId}>`;
+		embed.data.description += `\n> ${emojis.voice_channel} AFK-канал: <#${message.guild.afkChannelId}>`;
+
+	embed.data.description += "\n**";
+	if (message.guild.icon)
+		embed.data.description += `\n> ${emojis.image} [Иконка](${message.guild.iconURL({ extension: "png", size: 4096 })})`;
+	if (message.guild.banner)
+		embed.data.description += `\n> ${emojis.image} [Баннер](${message.guild.bannerURL({ extension: "png", size: 4096 })})`;
+	if (message.guild.splash)
+		embed.data.description += `\n> ${emojis.image} [Иконка](${message.guild.splashURL({ extension: "png", size: 4096 })})`;
+	embed.data.description += "\n**";
 
 	if (message.guild.premiumSubscriptionCount > 0)
 		embed.addField(
