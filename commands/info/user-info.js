@@ -34,7 +34,7 @@ module.exports.run = async (message, args) => {
 
 			let activities = [];
 			for (const activity of member.presence.activities) {
-				if (activity.id === "custom") {
+				if (activity.type === 4) {
 					embed.addField(
 						"Пользовательский статус",
 						(activity.emoji?.toString() || "") + escapeMarkdown(activity.state?.trim() || ""),
