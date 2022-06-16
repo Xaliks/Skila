@@ -2,7 +2,7 @@ const { Embed, ButtonBuilder, ButtonStyle } = require("discord.js");
 
 module.exports.run = async (message, args) => {
 	const [member, user] = await bot.functions.findUser(message, args.join(" "), true);
-	const formats = ["png", "jpg", "webp"].concat(user.avatar.startsWith("a_") ? ["gif"] : []);
+	const extensions = ["png", "jpg", "webp"].concat(user.avatar.startsWith("a_") ? ["gif"] : []);
 
 	message.reply({
 		embeds: [
@@ -12,8 +12,8 @@ module.exports.run = async (message, args) => {
 					iconURL: user.displayAvatarURL({ dynamic: true }),
 				})
 				.setDescription(
-					formats
-						.map((format) => `[${format.toUpperCase()}](${user.displayAvatarURL({ format, size: 2048 })})`)
+					extensions
+						.map((extension) => `[${extension.toUpperCase()}](${user.displayAvatarURL({ extension, size: 2048 })})`)
 						.join(" / "),
 				)
 				.setImage(user.displayAvatarURL({ dynamic: true, size: 2048 })),
@@ -21,11 +21,11 @@ module.exports.run = async (message, args) => {
 		components: [
 			{
 				type: 1,
-				components: formats.map((format) =>
+				components: extensions.map((extension) =>
 					new ButtonBuilder()
 						.setStyle(ButtonStyle.Link)
-						.setLabel(format.toUpperCase())
-						.setURL(user.displayAvatarURL({ format, size: 2048 })),
+						.setLabel(extension.toUpperCase())
+						.setURL(user.displayAvatarURL({ extension, size: 2048 })),
 				),
 			},
 		],
