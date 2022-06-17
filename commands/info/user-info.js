@@ -9,18 +9,14 @@ module.exports.run = async (message, args) => {
 	const embed = new Embed()
 		.setAuthor({ name: user.tag, iconURL: user.displayAvatarURL({ size: 4096 }) })
 		.setThumbnail(member?.avatar ? member.avatarURL() : user.displayAvatarURL())
-		.setDescription(`**[Аватар](${user.displayAvatarURL()})**`)
+		.setDescription(" ")
 		.setFooter({ text: `ID: ${user.id}` });
 
+	if (user.flags?.bitfield) embed.setDescription(user.flags.toArray().map((flag) => badges[flag]).join(" "));
+
+	embed.data.description += `\n**[Аватар](${user.displayAvatarURL({ extension: "png", size: 4096 })})**`
 	if (user.banner) embed.data.description += ` | **[Баннер](${user.bannerURL({ size: 4096 })})**`;
 	if (member?.avatar) embed.data.description += ` | **[Серверный аватар](${member.avatarURL({ size: 4096 })})**`;
-
-	if (!user.bot && user.flags?.bitfield) {
-		embed.data.description += `\n${user.flags
-			.toArray()
-			.map((flag) => badges[flag])
-			.join(" ")}`;
-	}
 
 	if (member) {
 		embed.data.description += "\n";
@@ -28,7 +24,7 @@ module.exports.run = async (message, args) => {
 			for (const clientStatus in member.presence.clientStatus) {
 				embed.data.description +=
 					emojis["status_" + member.presence.clientStatus[clientStatus]] +
-					{ desktop: "Компьютер", web: "Веб-сайт", mobile: "Мобильное приложение" }[clientStatus];
+					{ desktop: "Компьютер", web: "Браузер", mobile: "Мобильное приложение" }[clientStatus];
 			}
 
 			let activities = [];

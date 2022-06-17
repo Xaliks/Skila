@@ -12,7 +12,7 @@ const userFlags = {
 	PremiumEarlySupporter: emojis.badge_earlySupported,
 	TeamPseudoUser: "",
 	BugHunterLevel2: emojis.badge_bugHunter_level_2,
-	VerifiedBot: emojis.verified_bot_1 + emojis.verified_bot_2,
+	VerifiedBot: emojis.badge_verified_bot_1 + emojis.badge_verified_bot_2,
 	VerifiedDeveloper: emojis.badge_verified_developer,
 	CertifiedModerator: emojis.badge_certifiedModerator,
 	BotHTTPInteractions: "",
