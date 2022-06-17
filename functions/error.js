@@ -5,6 +5,6 @@ module.exports = (message, text, command, embedOptions = {}) => {
 	if (command) bot.timestamps.delete(`${command.help.name}_${message.author.id}`);
 
 	return message.reply({
-		embeds: [new Embed(embedOptions).setTitle(`${emojis.error} Ошибка`).setDescription(text)],
+		embeds: [new Embed(embedOptions).setTitle(`${emojis.mark_error} Ошибка`).setDescription(text)],
 	});
 };

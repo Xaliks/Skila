@@ -21,8 +21,8 @@ ${emojis.serverOwner} Владелец: **\`${owner ? owner.tag : "Не найд
 					value: `> ${emojis.members} Участников всего **\`${Intl.NumberFormat("ru-RU").format(guild.memberCount)}\`**
 > ${emojis.bot} Ботов **\`${Intl.NumberFormat("ru-RU").format(guild.members.cache.filter((m) => m.user.bot).size)}\`**
 
-> ${emojis.text_channel} Текстовых каналов **\`${guild.channels.cache.filter((c) => c.type === "GUILD_TEXT").size}\`**
-> ${emojis.voice_channel} Голосовых каналов **\`${guild.channels.cache.filter((c) => c.type === "GUILD_VOICE").size}\`**
+> ${emojis.channel_text} Текстовых каналов **\`${guild.channels.cache.filter((c) => c.type === "GUILD_TEXT").size}\`**
+> ${emojis.channel_voice} Голосовых каналов **\`${guild.channels.cache.filter((c) => c.type === "GUILD_VOICE").size}\`**
 
 > Создан **<t:${parseInt(guild.createdTimestamp / 1000)}:R>**`
 }]

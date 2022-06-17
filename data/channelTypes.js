@@ -16,18 +16,18 @@ const channelTypes = {
 	GuildForum: "Форум",
 };
 const channelEmojis = {
-	GuildText: emojis.text_channel,
-	DM: emojis.text_channel,
-	GuildVoice: emojis.voice_channel,
-	GroupDM: emojis.text_channel,
-	GuildCategory: emojis.category_channel,
-	GuildNews: emojis.news_channel,
-	GuildNewsThread: emojis.news_thread_channel,
-	GuildPublicThread: emojis.public_thread_channel,
-	GuildPrivateThread: emojis.private_thread_channel,
-	GuildStageVoice: emojis.stage_channel,
-	GuildDirectory: emojis.news_channel,
-	GuildForum: emojis.forum_channel,
+	GuildText: emojis.channel_text,
+	DM: emojis.channel_text,
+	GuildVoice: emojis.channel_voice,
+	GroupDM: emojis.channel_text,
+	GuildCategory: emojis.channel_category,
+	GuildNews: emojis.channel_news,
+	GuildNewsThread: emojis.channel_news_thread,
+	GuildPublicThread: emojis.channel_public_thread,
+	GuildPrivateThread: emojis.channel_private_thread,
+	GuildStageVoice: emojis.channel_stage,
+	GuildDirectory: emojis.channel_news,
+	GuildForum: emojis.channel_forum,
 };
 
 for (const channelType in ChannelType) {

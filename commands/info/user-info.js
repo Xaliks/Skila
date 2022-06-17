@@ -27,7 +27,7 @@ module.exports.run = async (message, args) => {
 		if (Object.keys(member.presence?.clientStatus || {}).length) {
 			for (const clientStatus in member.presence.clientStatus) {
 				embed.data.description +=
-					emojis[member.presence.clientStatus[clientStatus]] +
+					emojis["status_" + member.presence.clientStatus[clientStatus]] +
 					{ desktop: "Компьютер", web: "Веб-сайт", mobile: "Мобильное приложение" }[clientStatus];
 			}
 
@@ -42,7 +42,7 @@ module.exports.run = async (message, args) => {
 			}
 
 			if (activities.length) embed.addField("Активность", activities.join("\n"));
-		} else embed.data.description += `${emojis.offline}Оффлайн`;
+		} else embed.data.description += `${emojis.status_offline}Оффлайн`;
 
 		if (member.roles.cache.size > 1) {
 			const roles = member.roles.cache

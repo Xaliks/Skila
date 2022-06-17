@@ -1,19 +1,20 @@
+const emojis = require("./emojis.json");
 const { UserFlagsBitField } = require("discord.js");
 
 const userFlags = {
-	Staff: "<a:badge_staff:984494713740607570>",
-	Partner: "<a:badge_partner:984494712633311303>",
-	Hypesquad: "<a:badge_hypesquad_events:984494710922047489>",
-	BugHunterLevel1: "<a:badge_bugHunter:984494701925240912>",
-	HypeSquadOnlineHouse1: "<a:badge_hypesquad_bravery:984494708166365275>",
-	HypeSquadOnlineHouse2: "<a:badge_hypesquad_brilliance:984494709433049150>",
-	HypeSquadOnlineHouse3: "<a:badge_hypesquad_balance:984494707084234792>",
-	PremiumEarlySupporter: "<a:badge_earlySupporter:984494705612062842>",
+	Staff: emojis.badge_staff,
+	Partner: emojis.badge_partner,
+	Hypesquad: emojis.badge_hypesquad,
+	BugHunterLevel1: emojis.badge_bugHunter_level_1,
+	HypeSquadOnlineHouse1: emojis.badge_hypesquad_bravery,
+	HypeSquadOnlineHouse2: emojis.badge_hypesquad_brilliance,
+	HypeSquadOnlineHouse3: emojis.badge_hypesquad_balance,
+	PremiumEarlySupporter: emojis.badge_earlySupported,
 	TeamPseudoUser: "",
-	BugHunterLevel2: "<a:badge_bugHunterGolden:984494703229685920>",
-	VerifiedBot: "<:bot_1:984563387902066690><:bot_2:984563389739175976>",
-	VerifiedDeveloper: "<a:badge_botDev:984494700474023967>",
-	CertifiedModerator: "<a:badge_certifiedMod:984494704487972874>",
+	BugHunterLevel2: emojis.badge_bugHunter_level_2,
+	VerifiedBot: emojis.verified_bot_1 + emojis.verified_bot_2,
+	VerifiedDeveloper: emojis.badge_verified_developer,
+	CertifiedModerator: emojis.badge_certifiedModerator,
 	BotHTTPInteractions: "",
 	Spammer: "",
 };

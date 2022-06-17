@@ -1,4 +1,4 @@
-const { Embed, ChannelType } = require("discord.js");
+const { Embed, ChannelType, Constants } = require("discord.js");
 const emojis = require("../../data/emojis.json");
 const verificationLevels = {
 	0: "Отсутствует (0)",
@@ -15,9 +15,7 @@ module.exports.run = async (message, args) => {
 	const owner = await bot.users.fetch(message.guild.ownerId).catch(() => null);
 	const botCount = message.guild.members.cache.filter((member) => member.user.bot).size;
 
-	const channels = message.guild.channels.cache.filter(
-		(channel) => !["GUILD_NEWS_THREAD", "GUILD_PUBLIC_THREAD", "GUILD_PRIVATE_THREAD"].includes(channel.type),
-	);
+	const channels = message.guild.channels.cache.filter((channel) => !Constants.ThreadChannelTypes.includes(channel.type));
 
 	const onlineCount = message.guild.presences.cache.filter((pres) => pres.status === "online").size;
 	const dndCount = message.guild.presences.cache.filter((pres) => pres.status === "dnd").size;
@@ -36,10 +34,10 @@ ${emojis.moderationLevel} Уровень верификации: **\`${verificat
 			`> ${emojis.members} Пользователей **\`${Intl.NumberFormat("ru-RU").format(message.guild.memberCount - botCount)}\`**
 > ${emojis.bot} Ботов **\`${Intl.NumberFormat("ru-RU").format(botCount)}\`**
 
-> ${emojis.online}Онлайн **\`${Intl.NumberFormat("ru-RU").format(onlineCount)}\`**
-> ${emojis.dnd}Не беспокоить **\`${Intl.NumberFormat("ru-RU").format(dndCount)}\`**
-> ${emojis.idle}Нет на месте **\`${Intl.NumberFormat("ru-RU").format(idleCount)}\`**
-> ${emojis.offline}Оффлайн **\`${Intl.NumberFormat("ru-RU").format(
+> ${emojis.status_online}Онлайн **\`${Intl.NumberFormat("ru-RU").format(onlineCount)}\`**
+> ${emojis.status_dnd}Не беспокоить **\`${Intl.NumberFormat("ru-RU").format(dndCount)}\`**
+> ${emojis.status_idle}Нет на месте **\`${Intl.NumberFormat("ru-RU").format(idleCount)}\`**
+> ${emojis.status_offline}Оффлайн **\`${Intl.NumberFormat("ru-RU").format(
 				message.guild.memberCount - onlineCount - dndCount - idleCount,
 			)}\`**`,
 			true,
@@ -50,7 +48,7 @@ ${emojis.moderationLevel} Уровень верификации: **\`${verificat
 > ${emojis.emoji} Эмодзи **\`${message.guild.emojis.cache.size}\`**
 > ${emojis.sticker} Стикеров **\`${message.guild.stickers.cache.size}\`**
 > ${emojis.role} Ролей **\`${message.guild.roles.cache.size}\`**
-> ${emojis.voice_channel} Голосовой онлайн **\`${Intl.NumberFormat("ru-RU").format(
+> ${emojis.channel_voice} Голосовой онлайн **\`${Intl.NumberFormat("ru-RU").format(
 				message.guild.voiceStates.cache.size,
 			)}\`**
 > ${emojis.invite} Приглашений: **\`${message.guild.invites.cache.size}\`**`,
@@ -58,19 +56,19 @@ ${emojis.moderationLevel} Уровень верификации: **\`${verificat
 		)
 		.addField(
 			`Каналы [\`${channels.filter((c) => c.type != ChannelType.GuildCategory).size}\`]`,
-			`> ${emojis.category_channel} Категорий **\`${channels.filter((c) => c.type === ChannelType.GuildCategory).size}\`**
-> ${emojis.text_channel} Текстовых каналов **\`${channels.filter((c) => c.type === ChannelType.GuildText).size}\`**
-> ${emojis.voice_channel} Голосовых каналов **\`${channels.filter((c) => c.type === ChannelType.GuildVoice).size}\`**
-> ${emojis.news_channel} Новостных каналов **\`${channels.filter((c) => c.type === ChannelType.GuildNews).size}\`**
-> ${emojis.stage_channel} Трибун **\`${channels.filter((c) => c.type === ChannelType.GuildStageVoice).size}\`**`,
+			`> ${emojis.channel_category} Категорий **\`${channels.filter((c) => c.type === ChannelType.GuildCategory).size}\`**
+> ${emojis.channel_text} Текстовых каналов **\`${channels.filter((c) => c.type === ChannelType.GuildText).size}\`**
+> ${emojis.channel_voice} Голосовых каналов **\`${channels.filter((c) => c.type === ChannelType.GuildVoice).size}\`**
+> ${emojis.channel_news} Новостных каналов **\`${channels.filter((c) => c.type === ChannelType.GuildNews).size}\`**
+> ${emojis.channel_stage} Трибун **\`${channels.filter((c) => c.type === ChannelType.GuildStageVoice).size}\`**`,
 			false,
 		)
 		.setFooter({ text: `ID: ${message.guild.id}` });
 
 	if (message.guild.systemChannelId)
-		embed.data.description += `\n> ${emojis.text_channel} Системный канал: <#${message.guild.systemChannelId}>`;
+		embed.data.description += `\n> ${emojis.channel_text} Системный канал: <#${message.guild.systemChannelId}>`;
 	if (message.guild.afkChannelId)
-		embed.data.description += `\n> ${emojis.voice_channel} AFK-канал: <#${message.guild.afkChannelId}>`;
+		embed.data.description += `\n> ${emojis.channel_voice} AFK-канал: <#${message.guild.afkChannelId}>`;
 
 	embed.data.description += "\n**";
 	if (message.guild.icon)
