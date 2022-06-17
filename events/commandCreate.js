@@ -7,9 +7,9 @@ module.exports = async (message, args, command) => {
 	/* https://github.com/discordjs/discord.js/pull/8038 commandLog.send({
 		embeds: [
 			new Embed()
-				.setAuthor({ name: message.author.tag, iconURL: message.author.displayAvatarURL({ dynamic: true }) })
+				.setAuthor({ name: message.author.tag, iconURL: message.author.displayAvatarURL() })
 				.setTitle(message.guild.name)
-				.setThumbnail(message.guild.iconURL({ dynamic: true }))
+				.setThumbnail(message.guild.iconURL())
 				.setDescription(`\`\`\`${message.content}\`\`\``)
 				.addFields([{
 					name: "Канал",

@@ -11,7 +11,7 @@ module.exports = (error, command, message) => {
 		Logger.error(`COMMANDS / ${command.help.category.toUpperCase()} / ${command.help.name}`, error);
 	} else Logger.error("GLOBAL", error);
 	if (message) {
-		embed.setAuthor({ name: message.author.tag, iconURL: message.author.displayAvatarURL({ dynamic: true }) });
+		embed.setAuthor({ name: message.author.tag, iconURL: message.author.displayAvatarURL() });
 		embed.addFields([
 			{
 				name: "Сообщение",

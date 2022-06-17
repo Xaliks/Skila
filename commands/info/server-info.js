@@ -24,8 +24,8 @@ module.exports.run = async (message, args) => {
 	const idleCount = message.guild.presences.cache.filter((pres) => pres.status === "idle").size;
 
 	const embed = new Embed()
-		.setAuthor({ name: message.guild.name, iconUrl: message.guild.iconURL({ dynamic: true }) })
-		.setThumbnail(message.guild.iconURL({ dynamic: true }))
+		.setAuthor({ name: message.guild.name, iconUrl: message.guild.iconURL() })
+		.setThumbnail(message.guild.iconURL())
 		.setTitle("Информация о сервере")
 		.setDescription(
 			`${emojis.serverOwner} Владелец: **\`${owner ? owner.tag : "Не найден"}\`**

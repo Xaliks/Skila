@@ -8,7 +8,7 @@ module.exports.run = async (message, args) => {
 	const embed = new Embed()
 		.setAuthor({
 			name: user.tag,
-			iconURL: user.displayAvatarURL({ dynamic: true }),
+			iconURL: user.displayAvatarURL(),
 		})
 		.setDescription(" ");
 

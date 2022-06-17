@@ -7,14 +7,13 @@ module.exports.run = async (message, args) => {
 	const [member, user] = await bot.functions.findUser(message, args.join(" "), true);
 
 	const embed = new Embed()
-		.setAuthor({ name: user.tag, iconURL: user.displayAvatarURL({ dynamic: true, size: 2048 }) })
-		.setThumbnail(member?.avatar ? member.avatarURL({ dynamic: true }) : user.displayAvatarURL({ dynamic: true }))
-		.setDescription(`**[Аватар](${user.displayAvatarURL({ dynamic: true })})**`)
+		.setAuthor({ name: user.tag, iconURL: user.displayAvatarURL({ size: 4096 }) })
+		.setThumbnail(member?.avatar ? member.avatarURL() : user.displayAvatarURL())
+		.setDescription(`**[Аватар](${user.displayAvatarURL()})**`)
 		.setFooter({ text: `ID: ${user.id}` });
 
-	if (user.banner) embed.data.description += ` | **[Баннер](${user.bannerURL({ dynamic: true, size: 2048 })})**`;
-	if (member?.avatar)
-		embed.data.description += ` | **[Серверный аватар](${member.avatarURL({ dynamic: true, size: 2048 })})**`;
+	if (user.banner) embed.data.description += ` | **[Баннер](${user.bannerURL({ size: 4096 })})**`;
+	if (member?.avatar) embed.data.description += ` | **[Серверный аватар](${member.avatarURL({ size: 4096 })})**`;
 
 	if (!user.bot && user.flags?.bitfield) {
 		embed.data.description += `\n${user.flags

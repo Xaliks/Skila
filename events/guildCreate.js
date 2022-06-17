@@ -10,8 +10,8 @@ module.exports = async (guild) => {
 		embeds: [
 			new Embed()
 				.setColor(Colors.Green)
-				.setAuthor({ name: guild.name, iconURL: guild.iconURL({ dynamic: true }) })
-				.setThumbnail(guild.iconURL({ dynamic: true }))
+				.setAuthor({ name: guild.name, iconURL: guild.iconURL() })
+				.setThumbnail(guild.iconURL())
 				.setDescription(
 					`${emojis.id} ID: **\`${guild.id}\`**
 ${emojis.serverOwner} Владелец: **\`${owner ? owner.tag : "Не найден"}\`**`,
