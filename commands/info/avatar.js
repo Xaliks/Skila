@@ -14,10 +14,10 @@ module.exports.run = async (message, args) => {
 
 	extensions.forEach((extension, i) => {
 		if (!(!user.avatar.startsWith("a_") && extension === "gif")) {
-			embed.data.description += ` [**\`${extension.toUpperCase()}\`**](${user.displayAvatarURL({
+			embed.data.description += ` **[${extension.toUpperCase()}](${user.displayAvatarURL({
 				extension,
 				size: 4096,
-			})})`;
+			})})**`;
 			components[0].components.push(
 				new ButtonBuilder()
 					.setStyle(ButtonStyle.Link)
@@ -35,7 +35,7 @@ module.exports.run = async (message, args) => {
 			}
 
 			if (!(!member.avatar.startsWith("a_") && extension === "gif")) {
-				embed.data.description += ` [**\`${extension.toUpperCase()}\`**](${member.avatarURL({ extension, size: 4096 })})`;
+				embed.data.description += ` **[${extension.toUpperCase()}](${member.avatarURL({ extension, size: 4096 })})**`;
 				components[1].components.push(
 					new ButtonBuilder()
 						.setStyle(ButtonStyle.Link)
