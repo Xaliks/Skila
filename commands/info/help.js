@@ -1,10 +1,12 @@
 const { Embed } = require("discord.js");
+const emojis = require("../../data/emojis.json");
+
 const nameOfCategory = {
 	info: "📄 Информация",
 	settings: "⚙️ Настройки",
 	utils: "🛠️ Утилиты",
-	images: "🖼️ Изображения",
-	rolePlay: "🎭 Ролевые игры",
+	images: `${emojis.image} Изображения`,
+	rolePlay: `${emojis.role} Ролевые игры`,
 	nsfw: "🔞 NSFW",
 };
 const validateNameOfCategory = {
