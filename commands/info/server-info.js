@@ -66,9 +66,9 @@ ${emojis.moderationLevel} Уровень верификации: **\`${verificat
 		.setFooter({ text: `ID: ${message.guild.id}` });
 
 	if (message.guild.systemChannelId)
-		embed.data.description += `\n> ${emojis.channel_text} Системный канал: <#${message.guild.systemChannelId}>`;
+		embed.data.description += `\n${emojis.channel_text} Системный канал: <#${message.guild.systemChannelId}>`;
 	if (message.guild.afkChannelId)
-		embed.data.description += `\n> ${emojis.channel_voice} AFK-канал: <#${message.guild.afkChannelId}>`;
+		embed.data.description += `\n${emojis.channel_voice} AFK-канал: <#${message.guild.afkChannelId}>`;
 
 	embed.data.description += "\n**";
 	if (message.guild.icon)

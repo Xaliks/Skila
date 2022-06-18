@@ -4,19 +4,21 @@ const permissions = require("../data/permissions");
 const commandLog = new WebhookClient({ url: process.env.BOT_SERVER_WEBHOOK_COMMANDS });
 
 module.exports = async (message, args, command) => {
-	/* https://github.com/discordjs/discord.js/pull/8038 commandLog.send({
+	commandLog.send({
 		embeds: [
 			new Embed()
 				.setAuthor({ name: message.author.tag, iconURL: message.author.displayAvatarURL() })
 				.setTitle(message.guild.name)
 				.setThumbnail(message.guild.iconURL())
 				.setDescription(`\`\`\`${message.content}\`\`\``)
-				.addFields([{
-					name: "Канал",
-					value: `**\`${message.channel.name}\`** / \`${message.channel.id}\``
-				}]),
+				.addFields([
+					{
+						name: "Канал",
+						value: `**\`${message.channel.name}\`** / \`${message.channel.id}\``,
+					},
+				]),
 		],
-	}); */
+	});
 
 	if (message.author.id != process.env.BOT_OWNER) {
 		if (command.help.category === "owner") return;

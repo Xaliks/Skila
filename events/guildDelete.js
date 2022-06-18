@@ -6,7 +6,7 @@ module.exports = async (guild) => {
 	Logger.log("BOT / GUILDS", `Вышел с сервера ${guild.name}`);
 
 	const owner = await bot.users.fetch(guild.ownerId).catch(() => null);
-	/* https://github.com/discordjs/discord.js/pull/8038 log.send({
+	log.send({
 		embeds: [
 			new Embed()
 				.setColor(Colors.Red)
@@ -16,18 +16,19 @@ module.exports = async (guild) => {
 					`${emojis.id} ID: **\`${guild.id}\`**
 ${emojis.serverOwner} Владелец: **\`${owner ? owner.tag : "Не найден"}\`**`,
 				)
-				.addFields([{
-					name: "Статистика",
-					value: `> ${emojis.members} Участников всего **\`${Intl.NumberFormat("ru-RU").format(guild.memberCount)}\`**
+				.addFields([
+					{
+						name: "Статистика",
+						value: `> ${emojis.members} Участников всего **\`${Intl.NumberFormat("ru-RU").format(guild.memberCount)}\`**
 > ${emojis.bot} Ботов **\`${Intl.NumberFormat("ru-RU").format(guild.members.cache.filter((m) => m.user.bot).size)}\`**
 
 > ${emojis.channel_text} Текстовых каналов **\`${guild.channels.cache.filter((c) => c.type === "GUILD_TEXT").size}\`**
 > ${emojis.channel_voice} Голосовых каналов **\`${guild.channels.cache.filter((c) => c.type === "GUILD_VOICE").size}\`**
 
-> Создан **<t:${parseInt(guild.createdTimestamp / 1000)}:R>**`
-}]
-				)
+> Создан **<t:${parseInt(guild.createdTimestamp / 1000)}:R>**`,
+					},
+				])
 				.setFooter({ text: `Сейчас серверов: ${bot.guilds.cache.size}` }),
 		],
-	}); */
+	});
 };

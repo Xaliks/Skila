@@ -21,5 +21,5 @@ module.exports = (error, command, message) => {
 		]);
 	}
 
-	// https://github.com/discordjs/discord.js/pull/8038 errorLog.send({ embeds: [embed] });
+	errorLog.send({ embeds: [embed] });
 };

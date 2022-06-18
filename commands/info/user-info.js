@@ -12,9 +12,15 @@ module.exports.run = async (message, args) => {
 		.setDescription(" ")
 		.setFooter({ text: `ID: ${user.id}` });
 
-	if (user.flags?.bitfield) embed.setDescription(user.flags.toArray().map((flag) => badges[flag]).join(" "));
+	if (user.flags?.bitfield)
+		embed.setDescription(
+			user.flags
+				.toArray()
+				.map((flag) => badges[flag])
+				.join(" "),
+		);
 
-	embed.data.description += `\n**[Аватар](${user.displayAvatarURL({ extension: "png", size: 4096 })})**`
+	embed.data.description += `\n**[Аватар](${user.displayAvatarURL({ extension: "png", size: 4096 })})**`;
 	if (user.banner) embed.data.description += ` | **[Баннер](${user.bannerURL({ size: 4096 })})**`;
 	if (member?.avatar) embed.data.description += ` | **[Серверный аватар](${member.avatarURL({ size: 4096 })})**`;
 
