@@ -17,8 +17,8 @@ global.bot = new Client({
 	}),
 	ws: {
 		properties: {
-			$browser: "Discord Android",
-			$device: "Discord Android",
+			browser: "Discord Android",
+			device: "Discord Android",
 		},
 	},
 	failIfNotExists: false,
