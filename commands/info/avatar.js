@@ -12,39 +12,36 @@ module.exports.run = async (message, args) => {
 		})
 		.setDescription(" ");
 
-	extensions.forEach((extension, i) => {
-		if (!(!user.avatar.startsWith("a_") && extension === "gif")) {
-			embed.data.description += ` **[${extension.toUpperCase()}](${user.displayAvatarURL({
-				extension,
-				size: 4096,
-			})})**`;
+	embed.data.description += extensions
+		.filter((extension) => !(!user.avatar.startsWith("a_") && extension === "gif"))
+		.map((extension) => {
 			components[0].components.push(
 				new ButtonBuilder()
 					.setStyle(ButtonStyle.Link)
 					.setLabel(extension.toUpperCase())
-					.setURL(user.displayAvatarURL({ extension, size: 4096 })),
+					.setURL(user.displayAvatarURL({ forceStatic: true, extension, size: 4096 })),
 			);
-		}
-	});
+
+			return `**[${extension.toUpperCase()}](${user.displayAvatarURL({ forceStatic: true, extension, size: 4096 })})**`;
+		})
+		.join(" | ");
 
 	if (member.avatar) {
-		extensions.forEach((extension, i) => {
-			if (i === 0) {
-				components.push({ type: 1, components: [] });
-				embed.data.description += "\nСерверный аватар:";
-			}
-
-			if (!(!member.avatar.startsWith("a_") && extension === "gif")) {
-				embed.data.description += ` **[${extension.toUpperCase()}](${member.avatarURL({ extension, size: 4096 })})**`;
+		components.push({ type: 1, components: [] });
+		embed.data.description += `\nСерверный аватар: ` + extensions
+			.filter((extension) => !(!member.avatar.startsWith("a_") && extension === "gif"))
+			.map((extension) => {
 				components[1].components.push(
 					new ButtonBuilder()
 						.setStyle(ButtonStyle.Link)
 						.setLabel(extension.toUpperCase())
-						.setURL(member.avatarURL({ extension, size: 4096 })),
+						.setURL(member.avatarURL({ forceStatic: true, extension, size: 4096 })),
 				);
-			}
-		});
 
+				return `**[${extension.toUpperCase()}](${member.avatarURL({ forceStatic: true, extension, size: 4096 })})**`;
+			})
+			.join(" | ");
+	
 		embed.setImage(member.avatarURL({ size: 4096 }));
 	} else embed.setImage(user.displayAvatarURL({ size: 4096 }));
 
