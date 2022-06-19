@@ -42,8 +42,6 @@ ${emojis.loading} Сообщения, которые были написаны �
 			});
 
 			await message.channel.bulkDelete(messages, true).then((msgs) => {
-				lastMessageId = msgs.lastKey();
-				messageCount += msgs.size;
 				if (msgs.size === messages.size) {
 					lastMessageId = msgs.lastKey();
 					messageCount += msgs.size;

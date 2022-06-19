@@ -98,6 +98,7 @@ ${commands.filter((command) => command.help.category === category).map((command)
 	if (command.aliases?.length) embed.data.title += ` / ${command.aliases.join(" / ")}`;
 	if (command.usage) embed.data.description += ` ${command.usage.join(" ")}`;
 	embed.data.description += "`**";
+
 	if (command.botPerms?.length) {
 		embed.data.description += `
 ${emojis.bot} Требуемые права бота: \`${command.botPerms.map((perm) => permissions[perm]).join(" / ")}\``;
