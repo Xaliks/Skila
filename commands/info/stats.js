@@ -10,14 +10,14 @@ module.exports.run = async (message, args) => {
 					name: bot.user.username,
 					url: bot.generateInvite({
 						scopes: ["bot"],
-						permissions: 3230976n,
+						permissions: 274878262272n,
 					}),
 					iconURL: bot.user.displayAvatarURL(),
 				})
 				.setDescription(
 					`**Версия: \`${version}\`**
 **Разработчик: \`${escapeMarkdown(await bot.users.fetch(process.env.BOT_OWNER).then((dev) => dev.tag))}\`**
-**[Пригласить меня](${bot.generateInvite({ scopes: ["bot"], permissions: 3230976n })})**`,
+**[Пригласить меня](${bot.generateInvite({ scopes: ["bot"], permissions: 274878262272n })})**`,
 				)
 				.addField(
 					"Статистика",
