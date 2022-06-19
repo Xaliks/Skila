@@ -1,5 +1,6 @@
 const { Embed } = require("discord.js");
 const emojis = require("../../data/emojis.json");
+const permissions = require("../../data/permissions");
 
 const nameOfCategory = {
 	info: "📄 Информация",
@@ -75,27 +76,39 @@ ${commands.filter((command) => command.help.category === category).map((command)
 		});
 	}
 
+	// prettier-ignore
+	const embed = new Embed()
+		.setThumbnail(bot.user.displayAvatarURL())
+		.setAuthor({ name: nameOfCategory[command.category] })
+		.setTitle(command.name)
+		.setDescription(`**__${command.description}__**\n\nИспользование: **\`${message.guild.cache.prefix}${command.name}`)
+		.addFields([
+			{
+				name: "Примеры использования",
+				value: command.examples
+					.map((example) => {
+						return `**\`${message.guild.cache.prefix}${command.name}${example[0] ? ` ${example[0]}` : ""}\`** — ${example[1]}`;
+					})
+					.join("\n"),
+				inline: false,
+			},
+		])
+		.setFooter({ text: `Задержка: ${bot.functions.time(command.cooldown || 3000)}` });
+
+	if (command.aliases?.length) embed.data.title += ` / ${command.aliases.join(" / ")}`;
+	if (command.usage) embed.data.description += ` ${command.usage.join(" ")}`
+	embed.data.description += "`**";
+	if (command.botPerms?.length) {
+		embed.data.description += `
+${emojis.bot} Требуемые права бота: \`${command.botPerms.map((perm) => permissions[perm]).join(" / ")}\``
+	}
+	if (command.userPerms?.length) {
+		embed.data.description += `
+${emojis.member} Требуемые права участника: \`${command.userPerms.map((perm) => permissions[perm]).join(" / ")}\``
+	}
+
 	return message.reply({
-		embeds: [
-			// prettier-ignore
-			new Embed()
-				.setThumbnail(bot.user.displayAvatarURL())
-				.setAuthor({ name: nameOfCategory[command.category] })
-				.setTitle(`${command.name} ${command.aliases?.length ? "/ " + command.aliases.join(" / ") : ""}`)
-				.setDescription(`**__${command.description}__**\n\nИспользование: **\`${message.guild.cache.prefix}${command.name}${command.usage ? " " + command.usage.join(" ") : ""}\`**`)
-				.addFields([
-					{
-						name: "Примеры использования",
-						value: command.examples
-							.map((example) => {
-								return `**\`${message.guild.cache.prefix}${command.name}${example[0] ? " " + example[0] : ""}\`** — ${example[1]}`;
-							})
-							.join("\n"),
-						inline: false,
-					},
-				])
-				.setFooter({ text: `Задержка: ${bot.functions.time(command.cooldown || 3000)}` }),
-		],
+		embeds: [embed],
 	});
 };
 
