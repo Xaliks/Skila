@@ -39,9 +39,10 @@ module.exports.run = async (message, args) => {
 module.exports.help = {
 	name: "prefix",
 	description: "Поменять префикс бота",
+	category: "settings",
 	aliases: ["pref"],
 	usage: ["[Новый префикс/reset]"],
-	category: "settings",
 	examples: [["!", "Изменить префикс на `!`"]],
 	userPerms: ["ManageGuild"],
+	cooldown: 15000,
 };

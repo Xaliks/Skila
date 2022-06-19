@@ -96,15 +96,15 @@ ${commands.filter((command) => command.help.category === category).map((command)
 		.setFooter({ text: `Задержка: ${bot.functions.time(command.cooldown || 3000)}` });
 
 	if (command.aliases?.length) embed.data.title += ` / ${command.aliases.join(" / ")}`;
-	if (command.usage) embed.data.description += ` ${command.usage.join(" ")}`
+	if (command.usage) embed.data.description += ` ${command.usage.join(" ")}`;
 	embed.data.description += "`**";
 	if (command.botPerms?.length) {
 		embed.data.description += `
-${emojis.bot} Требуемые права бота: \`${command.botPerms.map((perm) => permissions[perm]).join(" / ")}\``
+${emojis.bot} Требуемые права бота: \`${command.botPerms.map((perm) => permissions[perm]).join(" / ")}\``;
 	}
 	if (command.userPerms?.length) {
 		embed.data.description += `
-${emojis.member} Требуемые права участника: \`${command.userPerms.map((perm) => permissions[perm]).join(" / ")}\``
+${emojis.member} Требуемые права участника: \`${command.userPerms.map((perm) => permissions[perm]).join(" / ")}\``;
 	}
 
 	return message.reply({
