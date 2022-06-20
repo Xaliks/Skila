@@ -12,11 +12,11 @@ module.exports.run = async (message, args) => {
 		.setDescription(" ")
 		.setFooter({ text: `ID: ${user.id}` });
 
-	if (user.flags?.bitfield)
+	if (user.flags?.bitfield && user.flags.toArray().every((badge) => badges[badge]))
 		embed.setDescription(
 			user.flags
 				.toArray()
-				.map((flag) => badges[flag])
+				.map((badge) => badges[badge])
 				.join(" "),
 		);
 
