@@ -8,9 +8,9 @@ module.exports = async (message) => {
 	)
 		return;
 
-	if (!message.member.cache)
-		message.member.cache = await bot.database.member.findOne({ id: message.guild.id, guildId: message.guild.id });
-	if (!message.guild.cache) message.guild.cache = await bot.database.guild.findOne({ id: message.guild.id });
+	if (!message.guild.cache) {
+		message.guild.cache = await bot.database.guild.findUnique({ where: { guildId: message.guild.id } });
+	}
 
 	const prefix = message.content.match(new RegExp(`^(<@!?${bot.user.id}>|${message.guild.cache.prefix})`))?.[0];
 	if (!prefix) return;

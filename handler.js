@@ -1,6 +1,7 @@
 const Discord = require("discord.js");
 const { readdirSync } = require("fs");
-const { connect, connection } = require("mongoose");
+const { PrismaClient } = require("@prisma/client");
+const defaultModels = require("./data/defaultModels");
 
 class Embed extends Discord.EmbedBuilder {
 	constructor(data = {}) {
@@ -51,7 +52,7 @@ module.exports = () => {
 	bot.commands = new Discord.Collection();
 	bot.timestamps = new Map();
 	bot.functions = new Object();
-	bot.database = new Object();
+	const prisma = new PrismaClient();
 
 	for (const category of readdirSync("./commands")) {
 		for (const file of readdirSync(`./commands/${category}`)) {
@@ -80,59 +81,23 @@ module.exports = () => {
 	for (const file of readdirSync("./functions/")) {
 		bot.functions[file.slice(0, -3)] = require(`./functions/${file}`);
 	}
-	for (const file of readdirSync("./models/")) {
-		const model = require(`./models/${file}`);
 
-		model.schema.findOneOrCreate = async function (find, create) {
-			return (await model.schema.findOne(find)) || (await model.schema.create(create));
-		};
-
-		model.schema.updateOneOrCreate = async function (find, update) {
-			let updated = await model.schema.updateOne(find, update);
-
-			if (!updated.matchedCount) {
-				await model.schema.create(find);
-				updated = await model.schema.updateOne(find, update);
-			}
-
-			return updated;
-		};
-
-		bot.database[file.slice(0, -3)] = new Proxy(model.schema, {
-			get(target, prop) {
-				return new Proxy(target[prop], {
-					async apply(_, __, args) {
-						const result = await target[prop](...args);
-						if (!result) {
-							if (prop === "findOne") return model.default;
-						}
-
-						return result;
-					},
-				});
-			},
-		});
-	}
-};
-
-// -----
-
-connect(process.env.MONGOOSE_TOKEN, {
-	useNewUrlParser: true,
-	useUnifiedTopology: true,
-});
-
-global.Logger.log("MONGOOSE", "Подключение");
-connection
-	.on("connected", () => {
-		global.Logger.log("MONGOOSE", "Подключение установлено");
-	})
-	.on("disconnecting", () => {
-		global.Logger.log("MONGOOSE", "Отключение");
-	})
-	.on("disconnected", () => {
-		global.Logger.log("MONGOOSE", "Подключение разорвано");
-	})
-	.on("reconnected", () => {
-		global.Logger.log("MONGOOSE", "Переподключение");
+	bot.database = new Proxy({}, {
+		get(_, modelName) {
+			return new Proxy(prisma[modelName], {
+				get(target, prop) {
+					return new Proxy(target[prop], {
+						async apply(_, __, args) {
+							const result = await target[prop](...args);
+							if (!result) {
+								if (prop === "findUnique") return defaultModels[modelName];
+							}
+		
+							return result;
+						},
+					});
+				},
+			});
+		},
 	});
+};

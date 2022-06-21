@@ -7,10 +7,10 @@
 		"format": "prettier --write \"**/*.{js,json}\""
 	},
 	"dependencies": {
+		"@prisma/client": "^3.15.2",
 		"canvas": "^2.9.1",
 		"discord.js": "^14.0.0-dev.1655511041-2681929",
-		"dotenv": "^16.0.1",
-		"mongoose": "^6.3.5"
+		"dotenv": "^16.0.1"
 	},
 	"devDependencies": {
 		"prettier": "^2.7.0"

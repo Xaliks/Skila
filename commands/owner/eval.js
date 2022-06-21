@@ -24,7 +24,7 @@ module.exports.run = async (message, args) => {
 	}
 
 	function replaceSecret(text) {
-		["BOT_TOKEN", "MONGOOSE_TOKEN"].forEach((secret) => {
+		["BOT_TOKEN", "DATABASE_URL"].forEach((secret) => {
 			text = text.replace(new RegExp(process.env[secret], "g"), secret);
 		});
 

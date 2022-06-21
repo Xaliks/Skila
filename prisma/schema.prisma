@@ -1,0 +1,20 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Guild {
+  id      String  @id @default(auto()) @map("_id") @db.ObjectId
+  guildId String  @unique @map("guild_id")
+  prefix  String
+}
+
+model Member {
+  id       String  @id @default(auto()) @map("_id") @db.ObjectId
+  memberId String  @unique @map("member_id")
+  guildId  String  @unique @map("guild_id")
+}

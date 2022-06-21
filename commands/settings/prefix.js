@@ -32,7 +32,11 @@ module.exports.run = async (message, args) => {
 		new Embed().setThumbnail(bot.user.displayAvatarURL()),
 	);
 
-	await bot.database.guild.updateOneOrCreate({ id: message.guild.id }, { prefix });
+	await bot.database.guild.upsert({
+		where: { guildId: message.guild.id },
+		update: { prefix },
+		create: { guildId: message.guild.id, prefix },
+	});
 	message.guild.cache.prefix = prefix;
 };
 
