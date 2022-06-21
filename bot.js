@@ -13,7 +13,7 @@ global.bot = new Client({
 	],
 	makeCache: Options.cacheWithLimits({
 		...Options.defaultMakeCacheSettings,
-		MessageManager: 2,
+		MessageManager: 100,
 	}),
 	ws: {
 		properties: {
