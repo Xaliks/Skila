@@ -52,7 +52,6 @@ module.exports = () => {
 	bot.commands = new Discord.Collection();
 	bot.timestamps = new Map();
 	bot.functions = new Object();
-	const prisma = new PrismaClient();
 
 	for (const category of readdirSync("./commands")) {
 		for (const file of readdirSync(`./commands/${category}`)) {
@@ -82,22 +81,26 @@ module.exports = () => {
 		bot.functions[file.slice(0, -3)] = require(`./functions/${file}`);
 	}
 
-	bot.database = new Proxy({}, {
-		get(_, modelName) {
-			return new Proxy(prisma[modelName], {
-				get(target, prop) {
-					return new Proxy(target[prop], {
-						async apply(_, __, args) {
-							const result = await target[prop](...args);
-							if (!result) {
-								if (prop === "findUnique") return defaultModels[modelName];
-							}
-		
-							return result;
-						},
-					});
-				},
-			});
+	const prisma = new PrismaClient();
+	bot.database = new Proxy(
+		{},
+		{
+			get(_, modelName) {
+				return new Proxy(prisma[modelName], {
+					get(target, prop) {
+						return new Proxy(target[prop], {
+							async apply(_, __, args) {
+								const result = await target[prop](...args);
+								if (!result) {
+									if (prop === "findUnique") return defaultModels[modelName];
+								}
+
+								return result;
+							},
+						});
+					},
+				});
+			},
 		},
-	});
+	);
 };

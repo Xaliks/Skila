@@ -15,6 +15,6 @@ model Guild {
 
 model Member {
   id       String  @id @default(auto()) @map("_id") @db.ObjectId
-  memberId String  @unique @map("member_id")
-  guildId  String  @unique @map("guild_id")
+  memberId String  @map("member_id")
+  guildId  String  @map("guild_id")
 }
