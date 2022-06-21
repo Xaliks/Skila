@@ -1,4 +1,4 @@
-const { Embed, WebhookClient, Colors } = require("discord.js");
+const { Embed, WebhookClient, Colors, Constants } = require("discord.js");
 const emojis = require("../data/emojis.json");
 const log = new WebhookClient({ url: process.env.BOT_SERVER_WEBHOOK_GUILDS });
 
@@ -22,8 +22,12 @@ ${emojis.serverOwner} Владелец: **\`${owner ? owner.tag : "Не найд
 						value: `> ${emojis.members} Участников всего **\`${Intl.NumberFormat("ru-RU").format(guild.memberCount)}\`**
 > ${emojis.bot} Ботов **\`${Intl.NumberFormat("ru-RU").format(guild.members.cache.filter((m) => m.user.bot).size)}\`**
 
-> ${emojis.channel_text} Текстовых каналов **\`${guild.channels.cache.filter((c) => c.type === "GUILD_TEXT").size}\`**
-> ${emojis.channel_voice} Голосовых каналов **\`${guild.channels.cache.filter((c) => c.type === "GUILD_VOICE").size}\`**
+> ${emojis.channel_text} Текстовых каналов **\`${
+							guild.channels.cache.filter((c) => Constants.TextBasedChannelTypes.includes(c.type)).size
+						}\`**
+> ${emojis.channel_voice} Голосовых каналов **\`${
+							guild.channels.cache.filter((c) => Constants.VoiceBasedChannelTypes.includes(c.type)).size
+						}\`**
 
 > Создан **<t:${parseInt(guild.createdTimestamp / 1000)}:R>**`,
 					},
