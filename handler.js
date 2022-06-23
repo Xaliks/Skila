@@ -86,9 +86,9 @@ module.exports = () => {
 		{},
 		{
 			get(_, modelName) {
-				return new Proxy(prisma[modelName], {
+				if (typeof prisma[modelName] === "object") return new Proxy(prisma[modelName], {
 					get(target, prop) {
-						return new Proxy(target[prop], {
+						if (typeof target[prop] === "function") return new Proxy(target[prop], {
 							async apply(_, __, args) {
 								const result = await target[prop](...args);
 								if (!result) {
@@ -98,8 +98,12 @@ module.exports = () => {
 								return result;
 							},
 						});
+
+						return target[prop];
 					},
 				});
+
+				return prisma[modelName];
 			},
 		},
 	);
