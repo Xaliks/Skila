@@ -86,22 +86,24 @@ module.exports = () => {
 		{},
 		{
 			get(_, modelName) {
-				if (typeof prisma[modelName] === "object") return new Proxy(prisma[modelName], {
-					get(target, prop) {
-						if (typeof target[prop] === "function") return new Proxy(target[prop], {
-							async apply(_, __, args) {
-								const result = await target[prop](...args);
-								if (!result) {
-									if (prop === "findUnique") return defaultModels[modelName];
-								}
+				if (typeof prisma[modelName] === "object")
+					return new Proxy(prisma[modelName], {
+						get(target, prop) {
+							if (typeof target[prop] === "function")
+								return new Proxy(target[prop], {
+									async apply(_, __, args) {
+										const result = await target[prop](...args);
+										if (!result) {
+											if (prop === "findUnique") return defaultModels[modelName];
+										}
 
-								return result;
-							},
-						});
+										return result;
+									},
+								});
 
-						return target[prop];
-					},
-				});
+							return target[prop];
+						},
+					});
 
 				return prisma[modelName];
 			},

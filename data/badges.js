@@ -1,5 +1,5 @@
 const emojis = require("./emojis.json");
-const { UserFlagsBitField } = require("discord.js");
+const { UserFlags } = require("discord.js");
 
 const userFlags = {
 	Staff: emojis.badge_staff,
@@ -19,11 +19,11 @@ const userFlags = {
 	Spammer: "",
 };
 
-for (const userFlag in UserFlagsBitField.Flags) {
-	if (!(userFlag in userFlags)) userFlags[userFlag] = userFlags[UserFlagsBitField.Flags[userFlag]];
+for (const userFlag in UserFlags) {
+	if (!(userFlag in userFlags)) userFlags[userFlag] = userFlags[UserFlags[userFlag]];
 }
 
 module.exports = {
 	...userFlags,
-	Flags: UserFlagsBitField.Flags,
+	Flags: UserFlags,
 };

@@ -1,6 +1,7 @@
 const { PermissionsBitField } = require("discord.js");
 
-module.exports = {
+const PermissionsFlags = { ...PermissionsBitField.Flags, StageModerator: PermissionsBitField.StageModerator };
+const permissions = {
 	CreateInstantInvite: "Создавать приглашения",
 	KickMembers: "Выгонять участников",
 	BanMembers: "Банить участников",
@@ -29,7 +30,7 @@ module.exports = {
 	StageModerator: "Модератор трибуны",
 	UseVAD: "Использовать активацию по голосу",
 	ChangeNickname: "Менять никнейм",
-	ChangeNicknames: "Управлять никнеймами",
+	ManageNicknames: "Управлять никнеймами",
 	ManageRoles: "Управлять ролями",
 	ManageWebhooks: "Управлять вебхуками",
 	ManageEmojisAndStickers: "Управлять эмодзи и стикерами",
@@ -43,8 +44,14 @@ module.exports = {
 	SendMessagesInThreads: "Отправлять сообщения в ветках",
 	UseEmbeddedActivities: "Использовать Activity в голосовых каналах",
 	ModerateMembers: "Отправлять участников подумать о своём поведении",
-	Flags: {
-		...PermissionsBitField.Flags,
-		StageModerator: PermissionsBitField.StageModerator,
-	},
+};
+
+for (const permissionFlag in PermissionsFlags) {
+	if (!(PermissionsFlags[permissionFlag] in permissions))
+		permissions[PermissionsFlags[permissionFlag]] = permissions[permissionFlag];
+}
+
+module.exports = {
+	...permissions,
+	Flags: PermissionsFlags,
 };
