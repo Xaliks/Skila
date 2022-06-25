@@ -14,6 +14,8 @@ module.exports = {
 		Logger: "writable",
 	},
 	rules: {
+		"prettier/prettier": "error",
+
 		"promise/catch-or-return": "off",
 		"promise/no-nesting": "off",
 		"no-eval": "off",

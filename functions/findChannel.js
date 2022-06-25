@@ -12,6 +12,7 @@ module.exports = async (message, query, returnAuthorChannel = false) => {
 	if (/\d{17,19}/.test(query)) {
 		return message.guild.channels.fetch(query.match(/\d{17,19}/)[0], { force: true });
 	}
+
 	return message.guild.channels.cache.find((channel) => {
 		return channel.name.toLocaleLowerCase().startWith(query.toLocaleLowerCase());
 	});
