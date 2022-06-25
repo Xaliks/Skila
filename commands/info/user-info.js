@@ -9,16 +9,13 @@ module.exports.run = async (message, args) => {
 	const embed = new Embed()
 		.setAuthor({ name: user.tag, iconURL: user.displayAvatarURL({ size: 4096 }) })
 		.setThumbnail(member?.avatar ? member.avatarURL() : user.displayAvatarURL())
-		.setDescription(" ")
-		.setFooter({ text: `ID: ${user.id}` });
-
-	if (user.flags?.bitfield && user.flags.toArray().every((badge) => badges[badge]))
-		embed.setDescription(
+		.setDescription(
 			user.flags
-				.toArray()
+				?.toArray()
 				.map((badge) => badges[badge])
-				.join(" "),
-		);
+				.join(" ") || null,
+		)
+		.setFooter({ text: `ID: ${user.id}` });
 
 	embed.data.description += `\n**[Аватар](${user.displayAvatarURL({ extension: "png", size: 4096 })})**`;
 	if (user.banner) embed.data.description += ` | **[Баннер](${user.bannerURL({ size: 4096 })})**`;
@@ -26,12 +23,17 @@ module.exports.run = async (message, args) => {
 
 	if (member) {
 		embed.data.description += "\n";
-		if (Object.keys(member.presence?.clientStatus || {}).length) {
-			for (const clientStatus in member.presence.clientStatus) {
-				embed.data.description +=
-					emojis["status_" + member.presence.clientStatus[clientStatus]] +
-					{ desktop: "Компьютер", web: "Браузер", mobile: "Мобильное приложение" }[clientStatus];
-			}
+
+		const clientStatuses = Object.keys(member.presence?.clientStatus || {});
+		if (clientStatuses.length) {
+			embed.data.description += clientStatuses
+				.map((status) => {
+					return (
+						emojis["status_" + member.presence.clientStatus[status]] +
+						{ desktop: "Компьютер", web: "Браузер", mobile: "Мобильное приложение" }[status]
+					);
+				})
+				.join(" | ");
 
 			let activities = [];
 			for (const activity of member.presence.activities) {
