@@ -20,7 +20,7 @@ module.exports = async (message, args, command) => {
 		],
 	});
 
-	if (message.author.id != process.env.BOT_OWNER) {
+	if (message.author.id !== process.env.BOT_OWNER) {
 		if (command.help.category === "owner") return;
 
 		// ------ Кулдаун ------
@@ -69,13 +69,14 @@ module.exports = async (message, args, command) => {
 			);
 		});
 
-		if (neededPerms.length)
+		if (neededPerms.length) {
 			return bot.functions.error(
 				message,
 				`Чтобы использовать данную команду, мне нужно иметь права ${neededPerms
 					.map((perm) => `**\` ${permissions[perm]} \`**`)
 					.join(" / ")}`,
 			);
+		}
 	}
 
 	try {

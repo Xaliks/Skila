@@ -8,7 +8,7 @@ const verificationLevels = {
 	4: "Очень высокий ┻━┻ミヽ(ಠ益ಠ)ノ彡┻━┻ (4)",
 };
 
-module.exports.run = async (message, args) => {
+module.exports.run = async (message) => {
 	await message.guild.bans.fetch().catch(() => null);
 	await message.guild.invites.fetch().catch(() => null);
 
@@ -55,7 +55,7 @@ ${emojis.moderationLevel} Уровень верификации: **\`${verificat
 			true,
 		)
 		.addField(
-			`Каналы [\`${channels.filter((c) => c.type != ChannelType.GuildCategory).size}\`]`,
+			`Каналы [\`${channels.filter((c) => c.type !== ChannelType.GuildCategory).size}\`]`,
 			`> ${emojis.channel_category} Категорий **\`${channels.filter((c) => c.type === ChannelType.GuildCategory).size}\`**
 > ${emojis.channel_text} Текстовых каналов **\`${channels.filter((c) => c.type === ChannelType.GuildText).size}\`**
 > ${emojis.channel_voice} Голосовых каналов **\`${channels.filter((c) => c.type === ChannelType.GuildVoice).size}\`**
@@ -65,27 +65,42 @@ ${emojis.moderationLevel} Уровень верификации: **\`${verificat
 		)
 		.setFooter({ text: `ID: ${message.guild.id}` });
 
-	if (message.guild.systemChannelId)
+	if (message.guild.systemChannelId) {
 		embed.data.description += `\n${emojis.channel_text} Системный канал: <#${message.guild.systemChannelId}>`;
-	if (message.guild.afkChannelId)
+	}
+	if (message.guild.afkChannelId) {
 		embed.data.description += `\n${emojis.channel_voice} AFK-канал: <#${message.guild.afkChannelId}>`;
+	}
 
 	embed.data.description += "\n**";
-	if (message.guild.icon)
-		embed.data.description += `\n> ${emojis.image} [Иконка](${message.guild.iconURL({ extension: "png", size: 4096 })})`;
-	if (message.guild.banner)
-		embed.data.description += `\n> ${emojis.image} [Баннер](${message.guild.bannerURL({ extension: "png", size: 4096 })})`;
-	if (message.guild.splash)
-		embed.data.description += `\n> ${emojis.image} [Иконка](${message.guild.splashURL({ extension: "png", size: 4096 })})`;
+	if (message.guild.icon) {
+		embed.data.description += `\n> ${emojis.image} [Иконка](${message.guild.iconURL({
+			extension: "png",
+			size: 4096,
+		})})`;
+	}
+	if (message.guild.banner) {
+		embed.data.description += `\n> ${emojis.image} [Баннер](${message.guild.bannerURL({
+			extension: "png",
+			size: 4096,
+		})})`;
+	}
+	if (message.guild.splash) {
+		embed.data.description += `\n> ${emojis.image} [Иконка](${message.guild.splashURL({
+			extension: "png",
+			size: 4096,
+		})})`;
+	}
 	embed.data.description += "\n**";
 
-	if (message.guild.premiumSubscriptionCount > 0)
+	if (message.guild.premiumSubscriptionCount > 0) {
 		embed.addField(
 			"Буст",
 			`${emojis.boost_12} Уровень буста: **\`${message.guild.premiumTier}\`**
 ${emojis.boost} Кол-во бустов: **\`${message.guild.premiumSubscriptionCount}\`**`,
 			false,
 		);
+	}
 
 	embed.addFields([
 		{

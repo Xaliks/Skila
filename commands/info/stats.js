@@ -1,7 +1,7 @@
 const { Embed, escapeMarkdown } = require("discord.js");
 const { version } = require("../../package.json");
 
-module.exports.run = async (message, args) => {
+module.exports.run = async (message) => {
 	message.reply({
 		embeds: [
 			new Embed()
@@ -21,13 +21,15 @@ module.exports.run = async (message, args) => {
 				)
 				.addField(
 					"Статистика",
-					`**Кол-во команд: \`${bot.commands.filter((command) => command.help.category != "owner").size}\`**
+					`**Кол-во команд: \`${bot.commands.filter((command) => command.help.category !== "owner").size}\`**
 **Пользователей: \`${Intl.NumberFormat("ru-RU").format(bot.users.cache.size)}\`**
 **Серверов: \`${Intl.NumberFormat("ru-RU").format(bot.guilds.cache.size)}\`**
 **Каналов: \`${Intl.NumberFormat("ru-RU").format(bot.channels.cache.size)}\`**`,
 					true,
 				)
-				.setFooter({ text: `Время работы: ${bot.functions.time(bot.uptime)}\nПоследняя перезагрузка была:` })
+				.setFooter({
+					text: `Время работы: ${bot.functions.time(bot.uptime)}\nПоследняя перезагрузка была:`,
+				})
 				.setTimestamp(Date.now() - bot.uptime),
 		],
 	});

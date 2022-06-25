@@ -1,5 +1,5 @@
 const Discord = require("discord.js");
-const { readdirSync } = require("fs");
+const { readdirSync } = require("node:fs");
 const { PrismaClient } = require("@prisma/client");
 const defaultModels = require("./data/defaultModels");
 
@@ -22,7 +22,7 @@ class Embed extends Discord.EmbedBuilder {
 class Logger {
 	color(code) {
 		return function (text) {
-			return `\u001b[${code[0]}m${text}\u001b[${code[1]}m`;
+			return `\u001B[${code[0]}m${text}\u001B[${code[1]}m`;
 		};
 	}
 
@@ -51,7 +51,7 @@ global.Logger = new Logger();
 module.exports = () => {
 	bot.commands = new Discord.Collection();
 	bot.timestamps = new Map();
-	bot.functions = new Object();
+	bot.functions = {};
 
 	for (const category of readdirSync("./commands")) {
 		for (const file of readdirSync(`./commands/${category}`)) {
@@ -86,10 +86,10 @@ module.exports = () => {
 		{},
 		{
 			get(_, modelName) {
-				if (typeof prisma[modelName] === "object")
+				if (typeof prisma[modelName] === "object") {
 					return new Proxy(prisma[modelName], {
 						get(target, prop) {
-							if (typeof target[prop] === "function")
+							if (typeof target[prop] === "function") {
 								return new Proxy(target[prop], {
 									async apply(_, __, args) {
 										const result = await target[prop](...args);
@@ -100,10 +100,12 @@ module.exports = () => {
 										return result;
 									},
 								});
+							}
 
 							return target[prop];
 						},
 					});
+				}
 
 				return prisma[modelName];
 			},

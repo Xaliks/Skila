@@ -9,7 +9,9 @@ const activityTypes = {
 };
 
 for (const activityType in ActivityType) {
-	if (!(activityType in activityTypes)) activityTypes[activityType] = activityTypes[ActivityType[activityType]];
+	if (!(activityType in activityTypes)) {
+		activityTypes[activityType] = activityTypes[ActivityType[activityType]];
+	}
 }
 
 module.exports = {

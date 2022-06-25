@@ -23,7 +23,7 @@ module.exports = async (message, query, returnAuthor = false) => {
 		}
 	}
 
-	let user =
+	const user =
 		member?.user ||
 		message.mentions.users.first() ||
 		(await bot.users.fetch(query, { force: true }).catch(() => undefined));

@@ -26,7 +26,7 @@ const validateNameOfCategory = {
 };
 
 module.exports.run = (message, args) => {
-	const commands = bot.commands.filter((command) => command.help.category != "owner");
+	const commands = bot.commands.filter((command) => command.help.category !== "owner");
 	const categories = [];
 	commands.each((command) => {
 		if (!categories.includes(command.help.category)) categories.push(command.help.category);
@@ -45,7 +45,7 @@ module.exports.run = (message, args) => {
 						return {
 							name: nameOfCategory[category],
 							value: commands.filter((command) => command.help.category === category).map((command) => `**\`${message.guild.cache.prefix}${command.help.name}\`**`).join(" "),
-						}
+						};
 					}))
 					.setFooter({ text: `Всего команд: ${commands.size}` }),
 			],
@@ -70,7 +70,7 @@ module.exports.run = (message, args) => {
 					.setDescription(`Чтобы получить детальную информацию о команде, нужно написать **\`${message.guild.cache.prefix}help <Команда/Категория>\`**
 Например: **\`${message.guild.cache.prefix}help ${commands.filter((command) => command.help.category === category).random().help.name}\`**
 
-${commands.filter((command) => command.help.category === category).map((command) => `**\`${message.guild.cache.prefix}${command.help.name}${command.help.usage ? " " + command.help.usage.join(" ") : ""}\`** — ${command.help.description}`).join("\n")}`)
+${commands.filter((command) => command.help.category === category).map((command) => `**\`${message.guild.cache.prefix}${command.help.name}${command.help.usage ? ` ${command.help.usage.join(" ")}` : ""}\`** — ${command.help.description}`).join("\n")}`)
 					.setFooter({ text: "[] — Необязательный аргумент\n<> — Обязательный аргумент" }),
 			],
 		});

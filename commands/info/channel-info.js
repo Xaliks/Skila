@@ -42,7 +42,9 @@ module.exports.run = async (message, args) => {
 		]);
 
 		if (channel.userLimit) embed.addField("Лимит участников", channel.userLimit.toString(), true);
-		if (channel.members.size) embed.addField("Участников в канале", channel.members.size.toString(), true);
+		if (channel.members.size) {
+			embed.addField("Участников в канале", channel.members.size.toString(), true);
+		}
 	}
 
 	const parentChannel = message.guild.channels.cache.get(channel.parentId);

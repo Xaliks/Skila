@@ -1,7 +1,7 @@
 const { Embed } = require("discord.js");
 const apis = [["https://nekobot.xyz/api/image?type=pgif", "message"]];
 
-module.exports.run = async (message, args) => {
+module.exports.run = async (message) => {
 	if (!message.channel.nsfw) {
 		return bot.functions.error(message, "У этого канала не установлено возрастное ограничение!", undefined, {
 			image: { url: "https://i.imgur.com/5Kd3ojd.gif" },

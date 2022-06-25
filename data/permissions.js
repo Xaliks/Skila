@@ -1,6 +1,9 @@
 const { PermissionsBitField } = require("discord.js");
 
-const PermissionsFlags = { ...PermissionsBitField.Flags, StageModerator: PermissionsBitField.StageModerator };
+const PermissionsFlags = {
+	...PermissionsBitField.Flags,
+	StageModerator: PermissionsBitField.StageModerator,
+};
 const permissions = {
 	CreateInstantInvite: "Создавать приглашения",
 	KickMembers: "Выгонять участников",
@@ -47,8 +50,9 @@ const permissions = {
 };
 
 for (const permissionFlag in PermissionsFlags) {
-	if (!(PermissionsFlags[permissionFlag] in permissions))
+	if (!(PermissionsFlags[permissionFlag] in permissions)) {
 		permissions[PermissionsFlags[permissionFlag]] = permissions[permissionFlag];
+	}
 }
 
 module.exports = {

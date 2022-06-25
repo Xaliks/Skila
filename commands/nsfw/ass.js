@@ -4,7 +4,7 @@ const apis = [
 	[`http://api.obutts.ru/butts/${Math.floor(Math.random() * 8512)}`, "0.preview"],
 ];
 
-module.exports.run = async (message, args) => {
+module.exports.run = async (message) => {
 	if (!message.channel.nsfw) {
 		return bot.functions.error(message, "У этого канала не установлено возрастное ограничение!", undefined, {
 			image: { url: "https://i.imgur.com/5Kd3ojd.gif" },

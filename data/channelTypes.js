@@ -31,8 +31,12 @@ const channelEmojis = {
 };
 
 for (const channelType in ChannelType) {
-	if (!(channelType in channelTypes)) channelTypes[channelType] = channelTypes[ChannelType[channelType]];
-	if (!(channelType in channelEmojis)) channelEmojis[channelType] = channelEmojis[ChannelType[channelType]];
+	if (!(channelType in channelTypes)) {
+		channelTypes[channelType] = channelTypes[ChannelType[channelType]];
+	}
+	if (!(channelType in channelEmojis)) {
+		channelEmojis[channelType] = channelEmojis[ChannelType[channelType]];
+	}
 }
 
 module.exports = {

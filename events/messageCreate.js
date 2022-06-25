@@ -5,11 +5,14 @@ module.exports = async (message) => {
 	if (
 		!message.channel.permissionsFor(bot.user.id).has(PermissionFlagsBits.SendMessages) &&
 		!message.channel.permissionsFor(bot.user.id).has(PermissionFlagsBits.Administrator)
-	)
+	) {
 		return;
+	}
 
 	if (!message.guild.cache) {
-		message.guild.cache = await bot.database.guild.findUnique({ where: { guildId: message.guild.id } });
+		message.guild.cache = await bot.database.guild.findUnique({
+			where: { guildId: message.guild.id },
+		});
 	}
 
 	const prefix = message.content.match(new RegExp(`^(<@!?${bot.user.id}>|${message.guild.cache.prefix})`))?.[0];

@@ -1,5 +1,5 @@
 module.exports = (number, titles, showNumber = true) => {
-	let number1 = Number(number);
+	const number1 = Number(number);
 	number = Math.abs(number);
 
 	const cases = [2, 0, 1, 1, 1, 2];

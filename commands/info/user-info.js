@@ -17,9 +17,14 @@ module.exports.run = async (message, args) => {
 		)
 		.setFooter({ text: `ID: ${user.id}` });
 
-	embed.data.description += `\n**[Аватар](${user.displayAvatarURL({ extension: "png", size: 4096 })})**`;
+	embed.data.description += `\n**[Аватар](${user.displayAvatarURL({
+		extension: "png",
+		size: 4096,
+	})})**`;
 	if (user.banner) embed.data.description += ` | **[Баннер](${user.bannerURL({ size: 4096 })})**`;
-	if (member?.avatar) embed.data.description += ` | **[Серверный аватар](${member.avatarURL({ size: 4096 })})**`;
+	if (member?.avatar) {
+		embed.data.description += ` | **[Серверный аватар](${member.avatarURL({ size: 4096 })})**`;
+	}
 
 	if (member) {
 		embed.data.description += "\n";
@@ -29,20 +34,22 @@ module.exports.run = async (message, args) => {
 			embed.data.description += clientStatuses
 				.map((status) => {
 					return (
-						emojis["status_" + member.presence.clientStatus[status]] +
+						emojis[`status_${member.presence.clientStatus[status]}`] +
 						{ desktop: "Компьютер", web: "Браузер", mobile: "Мобильное приложение" }[status]
 					);
 				})
 				.join(" | ");
 
-			let activities = [];
+			const activities = [];
 			for (const activity of member.presence.activities) {
 				if (activity.type === 4) {
 					embed.addField(
 						"Пользовательский статус",
 						(activity.emoji?.toString() || "") + escapeMarkdown(activity.state?.trim() || ""),
 					);
-				} else activities.push(`${activityTypes[activity.type]} **${escapeMarkdown(activity.name.trim())}**`);
+				} else {
+					activities.push(`${activityTypes[activity.type]} **${escapeMarkdown(activity.name.trim())}**`);
+				}
 			}
 
 			if (activities.length) embed.addField("Активность", activities.join("\n"));
@@ -58,7 +65,7 @@ module.exports.run = async (message, args) => {
 		}
 
 		let num = 1;
-		if (message.guild.ownerId != user.id) {
+		if (message.guild.ownerId !== user.id) {
 			await message.guild.members.fetch();
 
 			num =

@@ -12,7 +12,7 @@ module.exports.run = async (message, args) => {
 					.setDescription(
 						`Текущий префикс: **\`${message.guild.cache.prefix}\`**
 Пример использования: **\`${message.guild.cache.prefix}${
-							bot.commands.filter((command) => command.help.category != "owner").random().help.name
+							bot.commands.filter((command) => command.help.category !== "owner").random().help.name
 						}\`**`,
 					)
 					.setFooter({ text: "Вместо префикса вы так же можете использовать упоминание бота" }),
@@ -20,14 +20,18 @@ module.exports.run = async (message, args) => {
 		});
 	}
 
-	if (prefix.length > 10) return bot.functions.error(message, "Префикс не может быть больше **`10`** символов!", this);
-	if (prefix === message.guild.cache.prefix) return bot.functions.error(message, "Такой префикс уже стоит!", this);
+	if (prefix.length > 10) {
+		return bot.functions.error(message, "Префикс не может быть больше **`10`** символов!", this);
+	}
+	if (prefix === message.guild.cache.prefix) {
+		return bot.functions.error(message, "Такой префикс уже стоит!", this);
+	}
 
 	bot.functions.success(
 		message,
 		`Вы успешно сменили префикс с **\`${message.guild.cache.prefix}\`** на **\`${prefix}\`**
 Пример использования: **\`${prefix}${
-			bot.commands.filter((command) => command.help.category != "owner").random().help.name
+			bot.commands.filter((command) => command.help.category !== "owner").random().help.name
 		}\`**`,
 		new Embed().setThumbnail(bot.user.displayAvatarURL()),
 	);

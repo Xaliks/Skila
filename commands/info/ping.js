@@ -1,6 +1,6 @@
 const { Embed } = require("discord.js");
 
-module.exports.run = async (message, args) => {
+module.exports.run = async (message) => {
 	const ping = Date.now() - message.createdTimestamp;
 
 	message.reply({

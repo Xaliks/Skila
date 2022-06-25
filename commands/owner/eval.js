@@ -4,12 +4,12 @@ module.exports.run = async (message, args) => {
 	try {
 		const evaled = await eval(args.join(" ").split("--noreply")[0]);
 
-		if (!message.content.endsWith("--noreply"))
+		if (!message.content.endsWith("--noreply")) {
 			message.channel.send({
 				embeds: [
 					new Discord.Embed().setDescription(
 						`\`\`\`js\n${replaceSecret(
-							require("util").inspect(evaled, {
+							require("node:util").inspect(evaled, {
 								depth: 0,
 								maxArrayLength: null,
 							}),
@@ -17,6 +17,7 @@ module.exports.run = async (message, args) => {
 					),
 				],
 			});
+		}
 	} catch (err) {
 		message.channel.send({
 			embeds: [new Discord.Embed().setDescription(`\`\`\`bash\n${replaceSecret(err.stack)}\`\`\``)],

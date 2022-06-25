@@ -3,11 +3,20 @@ const emojis = require("../../data/emojis.json");
 module.exports.run = async (message, args) => {
 	const count = parseInt(bot.functions.parseNumber(args.shift()));
 	if (!count) return bot.functions.error(message, "Укажите кол-во сообщений для очистки!", this);
-	if (count < 1) return bot.functions.error(message, "Минимальное количество сообщений для очистки — `1`!", this);
-	if (count > 1500) return bot.functions.error(message, "Максимальное количество сообщений для очистки — `1500`!", this);
+	if (count < 1) {
+		return bot.functions.error(message, "Минимальное количество сообщений для очистки — `1`!", this);
+	}
+	if (count > 1500) {
+		return bot.functions.error(message, "Максимальное количество сообщений для очистки — `1500`!", this);
+	}
 
 	if (count <= 100) {
-		const messages = await message.channel.messages.fetch({ before: message.id, limit: count, force: true, cache: false });
+		const messages = await message.channel.messages.fetch({
+			before: message.id,
+			limit: count,
+			force: true,
+			cache: false,
+		});
 
 		await message.channel.bulkDelete(messages, true).then((msgs) => {
 			message.delete();
@@ -67,7 +76,7 @@ ${emojis.loading} Сообщения, которые были написаны �
 module.exports.help = {
 	name: "clear",
 	description: "Очистить сообщения",
-	category: "settings",
+	category: "moderation",
 	aliases: ["prune", "purge"],
 	usage: ["<Кол-во сообщений>"],
 	examples: [["10", "Очистить `10` сообщений"]],

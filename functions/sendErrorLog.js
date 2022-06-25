@@ -15,7 +15,7 @@ module.exports = (error, command, message) => {
 		embed.addFields([
 			{
 				name: "Сообщение",
-				value: "**`" + message.content.slice(0, 1024) + "`**",
+				value: `**\`${message.content.slice(0, 1024)}\`**`,
 				inline: false,
 			},
 		]);
