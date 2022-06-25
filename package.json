@@ -1,7 +1,7 @@
 {
 	"name": "skila",
 	"description": "Discord бот",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"author": "Xaliks",
 	"scripts": {
 		"format": "eslint . --ext .js --fix && prettier --write \"**/*.{js,json}\"",
