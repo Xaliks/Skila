@@ -16,12 +16,16 @@ module.exports.run = async (message) => {
 				})
 				.setDescription(
 					`**Версия: \`${version}\`**
-**Разработчик: \`${escapeMarkdown(await bot.users.fetch(process.env.BOT_OWNER).then((dev) => dev.tag))}\`**
+**Разработчик: \`${escapeMarkdown(
+						await bot.users.fetch(process.env.BOT_OWNER).then((dev) => dev.tag),
+					)}\`**
 **[Пригласить меня](${bot.generateInvite({ scopes: ["bot"], permissions: 274878262272n })})**`,
 				)
 				.addField(
 					"Статистика",
-					`**Кол-во команд: \`${bot.commands.filter((command) => command.help.category !== "owner").size}\`**
+					`**Кол-во команд: \`${
+						bot.commands.filter((command) => command.help.category !== "owner").size
+					}\`**
 **Пользователей: \`${Intl.NumberFormat("ru-RU").format(bot.users.cache.size)}\`**
 **Серверов: \`${Intl.NumberFormat("ru-RU").format(bot.guilds.cache.size)}\`**
 **Каналов: \`${Intl.NumberFormat("ru-RU").format(bot.channels.cache.size)}\`**`,

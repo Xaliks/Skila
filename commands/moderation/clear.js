@@ -4,10 +4,18 @@ module.exports.run = async (message, args) => {
 	const count = parseInt(bot.functions.parseNumber(args.shift()));
 	if (!count) return bot.functions.error(message, "Укажите кол-во сообщений для очистки!", this);
 	if (count < 1) {
-		return bot.functions.error(message, "Минимальное количество сообщений для очистки — `1`!", this);
+		return bot.functions.error(
+			message,
+			"Минимальное количество сообщений для очистки — `1`!",
+			this,
+		);
 	}
 	if (count > 1500) {
-		return bot.functions.error(message, "Максимальное количество сообщений для очистки — `1500`!", this);
+		return bot.functions.error(
+			message,
+			"Максимальное количество сообщений для очистки — `1500`!",
+			this,
+		);
 	}
 
 	if (count <= 100) {

@@ -15,7 +15,9 @@ module.exports = async (message, query, returnAuthor = false) => {
 		} else if (/\S+#\d{4}$/.test(query)) {
 			member = await message.guild.members
 				.fetch({ force: true, withPresences: true })
-				.then((collection) => collection.find((member) => member.user.tag.toLowerCase() === query.toLowerCase()));
+				.then((collection) =>
+					collection.find((member) => member.user.tag.toLowerCase() === query.toLowerCase()),
+				);
 		} else {
 			member = await message.guild.members
 				.fetch({ query, limit: 1, force: true, withPresences: true })

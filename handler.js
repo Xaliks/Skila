@@ -72,7 +72,10 @@ module.exports = () => {
 		try {
 			bot.on(file.slice(0, -3), require(`./events/${file}`));
 
-			global.Logger.log("EVENTS", `Загружен ивент ${global.Logger.color([36, 39])(file.slice(0, -3))}`);
+			global.Logger.log(
+				"EVENTS",
+				`Загружен ивент ${global.Logger.color([36, 39])(file.slice(0, -3))}`,
+			);
 		} catch (error) {
 			global.Logger.error(`EVENTS / ${file.slice(0, -3)}`, error);
 		}

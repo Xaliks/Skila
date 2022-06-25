@@ -74,7 +74,11 @@ module.exports.run = async (message, args) => {
 			},
 		]);
 	} else if (parentChannel) {
-		embed.addField("Категория", `${channelTypes.emojis[parentChannel.type]} ${escapeMarkdown(parentChannel.name)}`, false);
+		embed.addField(
+			"Категория",
+			`${channelTypes.emojis[parentChannel.type]} ${escapeMarkdown(parentChannel.name)}`,
+			false,
+		);
 	}
 
 	if (channel.createdTimestamp) {

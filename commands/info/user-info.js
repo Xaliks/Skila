@@ -48,7 +48,9 @@ module.exports.run = async (message, args) => {
 						(activity.emoji?.toString() || "") + escapeMarkdown(activity.state?.trim() || ""),
 					);
 				} else {
-					activities.push(`${activityTypes[activity.type]} **${escapeMarkdown(activity.name.trim())}**`);
+					activities.push(
+						`${activityTypes[activity.type]} **${escapeMarkdown(activity.name.trim())}**`,
+					);
 				}
 			}
 

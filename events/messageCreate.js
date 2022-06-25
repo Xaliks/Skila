@@ -15,7 +15,9 @@ module.exports = async (message) => {
 		});
 	}
 
-	const prefix = message.content.match(new RegExp(`^(<@!?${bot.user.id}>|${message.guild.cache.prefix})`))?.[0];
+	const prefix = message.content.match(
+		new RegExp(`^(<@!?${bot.user.id}>|${message.guild.cache.prefix})`),
+	)?.[0];
 	if (!prefix) return;
 
 	const args = message.content.slice(prefix.length).trim().split(/ +/g);

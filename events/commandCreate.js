@@ -30,11 +30,10 @@ module.exports = async (message, args, command) => {
 			return bot.functions.error(
 				message,
 				`Данная команда имеет задержку!
-Используйте её повторно через **\` ${bot.functions.plural(Math.floor((cooldown - (Date.now() - timestamp)) / 1000), [
-					"секунду",
-					"секунды",
-					"секунд",
-				])} \`**`,
+Используйте её повторно через **\` ${bot.functions.plural(
+					Math.floor((cooldown - (Date.now() - timestamp)) / 1000),
+					["секунду", "секунды", "секунд"],
+				)} \`**`,
 			);
 		}
 
@@ -83,6 +82,9 @@ module.exports = async (message, args, command) => {
 		await command.run(message, args, bot);
 	} catch (error) {
 		bot.functions.sendErrorLog(error, command, message);
-		bot.functions.error(message, "Произошла внутренняя ошибка, которая уже была отправлена разработчику.");
+		bot.functions.error(
+			message,
+			"Произошла внутренняя ошибка, которая уже была отправлена разработчику.",
+		);
 	}
 };

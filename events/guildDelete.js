@@ -19,14 +19,20 @@ ${emojis.serverOwner} Владелец: **\`${owner ? owner.tag : "Не найд
 				.addFields([
 					{
 						name: "Статистика",
-						value: `> ${emojis.members} Участников всего **\`${Intl.NumberFormat("ru-RU").format(guild.memberCount)}\`**
-> ${emojis.bot} Ботов **\`${Intl.NumberFormat("ru-RU").format(guild.members.cache.filter((m) => m.user.bot).size)}\`**
+						value: `> ${emojis.members} Участников всего **\`${Intl.NumberFormat("ru-RU").format(
+							guild.memberCount,
+						)}\`**
+> ${emojis.bot} Ботов **\`${Intl.NumberFormat("ru-RU").format(
+							guild.members.cache.filter((m) => m.user.bot).size,
+						)}\`**
 
 > ${emojis.channel_text} Текстовых каналов **\`${
-							guild.channels.cache.filter((c) => Constants.TextBasedChannelTypes.includes(c.type)).size
+							guild.channels.cache.filter((c) => Constants.TextBasedChannelTypes.includes(c.type))
+								.size
 						}\`**
 > ${emojis.channel_voice} Голосовых каналов **\`${
-							guild.channels.cache.filter((c) => Constants.VoiceBasedChannelTypes.includes(c.type)).size
+							guild.channels.cache.filter((c) => Constants.VoiceBasedChannelTypes.includes(c.type))
+								.size
 						}\`**
 
 > Создан **<t:${parseInt(guild.createdTimestamp / 1000)}:R>**`,

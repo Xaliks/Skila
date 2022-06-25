@@ -6,9 +6,14 @@ const apis = [
 
 module.exports.run = async (message) => {
 	if (!message.channel.nsfw) {
-		return bot.functions.error(message, "У этого канала не установлено возрастное ограничение!", undefined, {
-			image: { url: "https://i.imgur.com/5Kd3ojd.gif" },
-		});
+		return bot.functions.error(
+			message,
+			"У этого канала не установлено возрастное ограничение!",
+			undefined,
+			{
+				image: { url: "https://i.imgur.com/5Kd3ojd.gif" },
+			},
+		);
 	}
 
 	const image = await bot.functions.fetchDataOfValidURLS(apis);
@@ -20,7 +25,11 @@ module.exports.run = async (message) => {
 	}
 
 	return message.reply({
-		embeds: [new Embed().setImage(image.startsWith("boobs_preview") ? `http://media.oboobs.ru/${image}` : image)],
+		embeds: [
+			new Embed().setImage(
+				image.startsWith("boobs_preview") ? `http://media.oboobs.ru/${image}` : image,
+			),
+		],
 	});
 };
 

@@ -15,7 +15,9 @@ module.exports.run = async (message) => {
 	const owner = await bot.users.fetch(message.guild.ownerId).catch(() => null);
 	const botCount = message.guild.members.cache.filter((member) => member.user.bot).size;
 
-	const channels = message.guild.channels.cache.filter((channel) => !Constants.ThreadChannelTypes.includes(channel.type));
+	const channels = message.guild.channels.cache.filter(
+		(channel) => !Constants.ThreadChannelTypes.includes(channel.type),
+	);
 
 	const onlineCount = message.guild.presences.cache.filter((pres) => pres.status === "online").size;
 	const dndCount = message.guild.presences.cache.filter((pres) => pres.status === "dnd").size;
@@ -27,11 +29,15 @@ module.exports.run = async (message) => {
 		.setTitle("Информация о сервере")
 		.setDescription(
 			`${emojis.serverOwner} Владелец: **\`${owner ? owner.tag : "Не найден"}\`**
-${emojis.moderationLevel} Уровень верификации: **\`${verificationLevels[message.guild.verificationLevel]}\`**`,
+${emojis.moderationLevel} Уровень верификации: **\`${
+				verificationLevels[message.guild.verificationLevel]
+			}\`**`,
 		)
 		.addField(
 			`Участники [\`${Intl.NumberFormat("ru-RU").format(message.guild.memberCount)}\`]`,
-			`> ${emojis.members} Пользователей **\`${Intl.NumberFormat("ru-RU").format(message.guild.memberCount - botCount)}\`**
+			`> ${emojis.members} Пользователей **\`${Intl.NumberFormat("ru-RU").format(
+				message.guild.memberCount - botCount,
+			)}\`**
 > ${emojis.bot} Ботов **\`${Intl.NumberFormat("ru-RU").format(botCount)}\`**
 
 > ${emojis.status_online}Онлайн **\`${Intl.NumberFormat("ru-RU").format(onlineCount)}\`**
@@ -44,7 +50,9 @@ ${emojis.moderationLevel} Уровень верификации: **\`${verificat
 		)
 		.addField(
 			"Статистика",
-			`> ${emojis.banHammer} Банов **\`${Intl.NumberFormat("ru-RU").format(message.guild.bans.cache.size)}\`**
+			`> ${emojis.banHammer} Банов **\`${Intl.NumberFormat("ru-RU").format(
+				message.guild.bans.cache.size,
+			)}\`**
 > ${emojis.emoji} Эмодзи **\`${message.guild.emojis.cache.size}\`**
 > ${emojis.sticker} Стикеров **\`${message.guild.stickers.cache.size}\`**
 > ${emojis.role} Ролей **\`${message.guild.roles.cache.size}\`**
@@ -56,11 +64,21 @@ ${emojis.moderationLevel} Уровень верификации: **\`${verificat
 		)
 		.addField(
 			`Каналы [\`${channels.filter((c) => c.type !== ChannelType.GuildCategory).size}\`]`,
-			`> ${emojis.channel_category} Категорий **\`${channels.filter((c) => c.type === ChannelType.GuildCategory).size}\`**
-> ${emojis.channel_text} Текстовых каналов **\`${channels.filter((c) => c.type === ChannelType.GuildText).size}\`**
-> ${emojis.channel_voice} Голосовых каналов **\`${channels.filter((c) => c.type === ChannelType.GuildVoice).size}\`**
-> ${emojis.channel_news} Новостных каналов **\`${channels.filter((c) => c.type === ChannelType.GuildNews).size}\`**
-> ${emojis.channel_stage} Трибун **\`${channels.filter((c) => c.type === ChannelType.GuildStageVoice).size}\`**`,
+			`> ${emojis.channel_category} Категорий **\`${
+				channels.filter((c) => c.type === ChannelType.GuildCategory).size
+			}\`**
+> ${emojis.channel_text} Текстовых каналов **\`${
+				channels.filter((c) => c.type === ChannelType.GuildText).size
+			}\`**
+> ${emojis.channel_voice} Голосовых каналов **\`${
+				channels.filter((c) => c.type === ChannelType.GuildVoice).size
+			}\`**
+> ${emojis.channel_news} Новостных каналов **\`${
+				channels.filter((c) => c.type === ChannelType.GuildNews).size
+			}\`**
+> ${emojis.channel_stage} Трибун **\`${
+				channels.filter((c) => c.type === ChannelType.GuildStageVoice).size
+			}\`**`,
 			false,
 		)
 		.setFooter({ text: `ID: ${message.guild.id}` });

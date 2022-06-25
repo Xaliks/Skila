@@ -3,26 +3,32 @@ const emojis = require("../../data/emojis.json");
 const permissions = require("../../data/permissions");
 
 const nameOfCategory = {
-	info: "📄 Информация",
-	settings: "⚙️ Настройки",
-	utils: "🛠️ Утилиты",
 	images: `${emojis.image} Изображения`,
+	info: `${emojis.info} Информация`,
+	moderation: `${emojis.banHammer} Модерация`,
+	nsfw: `${emojis.warning} NSFW`,
 	rolePlay: `${emojis.role} Ролевые игры`,
-	nsfw: "🔞 NSFW",
+	settings: `${emojis.settings} Настройки`,
+	utility: "🛠️ Утилиты",
 };
 const validateNameOfCategory = {
-	информация: "info",
-	настройки: "settings",
-	утилиты: "utils",
 	изображения: "images",
+	информация: "info",
+	модерация: "moderation",
+	рп: "rolePlay",
 	"ролевые игры": "rolePlay",
+	настройки: "settings",
+	утилиты: "utility",
 
-	info: "info",
-	settings: "settings",
-	utils: "utils",
 	images: "images",
-	rolePlay: "rolePlay",
+	info: "info",
+	mod: "moderation",
+	moderation: "moderation",
 	nsfw: "nsfw",
+	rolePlay: "rolePlay",
+	settings: "settings",
+	utility: "utility",
+	utils: "utility",
 };
 
 module.exports.run = (message, args) => {
@@ -53,12 +59,18 @@ module.exports.run = (message, args) => {
 	}
 
 	const name = args.join(" ").toLowerCase();
-	const command = commands.find((command) => command.help.name === name || command.help.aliases?.includes(name))?.help;
+	const command = commands.find(
+		(command) => command.help.name === name || command.help.aliases?.includes(name),
+	)?.help;
 
 	if (!command) {
 		const category = validateNameOfCategory[name];
 		if (!category) {
-			return bot.functions.error(message, `Команда или категория с названием **\` ${name} \`** не найдена!`, this);
+			return bot.functions.error(
+				message,
+				`Команда или категория с названием **\` ${name} \`** не найдена!`,
+				this,
+			);
 		}
 
 		return message.reply({
@@ -101,11 +113,15 @@ ${commands.filter((command) => command.help.category === category).map((command)
 
 	if (command.botPerms?.length) {
 		embed.data.description += `
-${emojis.bot} Требуемые права бота: \`${command.botPerms.map((perm) => permissions[perm]).join(" / ")}\``;
+${emojis.bot} Требуемые права бота: \`${command.botPerms
+			.map((perm) => permissions[perm])
+			.join(" / ")}\``;
 	}
 	if (command.userPerms?.length) {
 		embed.data.description += `
-${emojis.member} Требуемые права участника: \`${command.userPerms.map((perm) => permissions[perm]).join(" / ")}\``;
+${emojis.member} Требуемые права участника: \`${command.userPerms
+			.map((perm) => permissions[perm])
+			.join(" / ")}\``;
 	}
 
 	return message.reply({

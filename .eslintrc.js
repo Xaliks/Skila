@@ -1,5 +1,4 @@
 module.exports = {
-	plugins: ["prettier"],
 	extends: ["@casper124578/eslint-config"],
 	env: {
 		node: true,
@@ -14,8 +13,6 @@ module.exports = {
 		Logger: "writable",
 	},
 	rules: {
-		"prettier/prettier": "error",
-
 		"promise/catch-or-return": "off",
 		"promise/no-nesting": "off",
 		"no-eval": "off",
