@@ -9,7 +9,7 @@ const nameOfCategory = {
 	nsfw: `${emojis.warning} NSFW`,
 	rolePlay: `${emojis.role} Ролевые игры`,
 	settings: `${emojis.settings} Настройки`,
-	utility: "🛠️ Утилиты",
+	utility: `${emojis.tools} Утилиты`,
 };
 const validateNameOfCategory = {
 	изображения: "images",
