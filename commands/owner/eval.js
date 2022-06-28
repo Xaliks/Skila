@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 const Discord = require("discord.js");
 
 module.exports.run = async (message, args) => {
@@ -6,21 +7,17 @@ module.exports.run = async (message, args) => {
 
 		if (!message.content.endsWith("--noreply")) {
 			message.channel.send({
-				embeds: [
-					new Discord.Embed().setDescription(
-						`\`\`\`js\n${replaceSecret(
-							require("node:util").inspect(evaled, {
-								depth: 0,
-								maxArrayLength: null,
-							}),
-						)}\`\`\``,
-					),
-				],
+				content: `\`\`\`js\n${replaceSecret(
+					require("node:util").inspect(evaled, {
+						depth: 0,
+						maxArrayLength: null,
+					}),
+				)}\`\`\``,
 			});
 		}
 	} catch (err) {
 		message.channel.send({
-			embeds: [new Discord.Embed().setDescription(`\`\`\`bash\n${replaceSecret(err.stack)}\`\`\``)],
+			content: `\`\`\`bash\n${replaceSecret(err.stack)}\`\`\``,
 		});
 	}
 

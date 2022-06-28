@@ -1,5 +1,6 @@
 const { WebhookClient, Embed } = require("discord.js");
 const permissions = require("../data/permissions");
+const emojis = require("../data/emojis.json");
 
 const commandLog = new WebhookClient({ url: process.env.BOT_SERVER_WEBHOOK_COMMANDS });
 
@@ -27,6 +28,16 @@ module.exports = async (message, args, command) => {
 		const timestamp = bot.timestamps.get(`${command.help.name}_${message.author.id}`) || 0;
 		const cooldown = command.help.cooldown || 3000;
 		if (Date.now() - timestamp < cooldown) {
+			if (!message.channel.permissionsFor(bot.user.id).has(permissions.Flags.EmbedLinks)) {
+				return message.reply({
+					content: `${emojis.mark_error} Данная команда имеет задержку!
+					Используйте её повторно через **\` ${bot.functions.plural(
+						Math.floor((cooldown - (Date.now() - timestamp)) / 1000),
+						["секунду", "секунды", "секунд"],
+					)} \`**`,
+				});
+			}
+
 			return bot.functions.error(
 				message,
 				`Данная команда имеет задержку!
@@ -49,6 +60,16 @@ module.exports = async (message, args, command) => {
 			});
 
 			if (neededPerms.length) {
+				if (!message.channel.permissionsFor(bot.user.id).has(permissions.Flags.EmbedLinks)) {
+					return message.reply({
+						content: `${
+							emojis.mark_error
+						} Чтобы использовать данную команду, вы должны иметь права ${neededPerms
+							.map((perm) => `**\` ${permissions[perm]} \`**`)
+							.join(" / ")}`,
+					});
+				}
+
 				return bot.functions.error(
 					message,
 					`Чтобы использовать данную команду, вы должны иметь права ${neededPerms
@@ -69,6 +90,16 @@ module.exports = async (message, args, command) => {
 		});
 
 		if (neededPerms.length) {
+			if (!message.channel.permissionsFor(bot.user.id).has(permissions.Flags.EmbedLinks)) {
+				return message.reply({
+					content: `${
+						emojis.mark_error
+					} Чтобы использовать данную команду, мне нужно иметь права ${neededPerms
+						.map((perm) => `**\` ${permissions[perm]} \`**`)
+						.join(" / ")}`,
+				});
+			}
+
 			return bot.functions.error(
 				message,
 				`Чтобы использовать данную команду, мне нужно иметь права ${neededPerms

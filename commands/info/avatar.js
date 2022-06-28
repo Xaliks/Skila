@@ -72,4 +72,5 @@ module.exports.help = {
 		["@Xaliks#4622", "Аватар пользователя `Xaliks#4622`"],
 		[bot.user.id, "Аватар бота"],
 	],
+	botPerms: ["EmbedLinks"],
 };

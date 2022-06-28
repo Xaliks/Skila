@@ -99,5 +99,6 @@ module.exports.help = {
 		["984772324056240148", "Информация о канале с ID `984772324056240148`"],
 		["#general", "Информация о канале `general`"],
 	],
+	botPerms: ["EmbedLinks"],
 	cooldown: 10000,
 };

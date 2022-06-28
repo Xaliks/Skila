@@ -34,5 +34,6 @@ module.exports.help = {
 	category: "nsfw",
 	aliases: ["hent"],
 	examples: [["", "Hentai 18+ картинка"]],
+	botPerms: ["EmbedLinks"],
 	cooldown: 5000,
 };

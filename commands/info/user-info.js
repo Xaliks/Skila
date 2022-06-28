@@ -100,5 +100,6 @@ module.exports.help = {
 		["700242512660398134", "Информация о `Xaliks#4622`"],
 		[`@${bot.user.username}`, "Информация о боте"],
 	],
+	botPerms: ["EmbedLinks"],
 	cooldown: 10000,
 };

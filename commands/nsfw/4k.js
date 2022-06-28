@@ -29,5 +29,6 @@ module.exports.help = {
 	description: "18+ картинка",
 	category: "nsfw",
 	examples: [["", "18+ картинка"]],
+	botPerms: ["EmbedLinks"],
 	cooldown: 5000,
 };

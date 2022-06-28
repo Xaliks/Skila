@@ -28,4 +28,5 @@ module.exports.help = {
 	category: "info",
 	aliases: ["pong"],
 	examples: [["", "Пинг бота"]],
+	botPerms: ["EmbedLinks"],
 };

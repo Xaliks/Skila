@@ -89,6 +89,6 @@ module.exports.help = {
 	usage: "<Кол-во сообщений>",
 	examples: [["10", "Очистить `10` сообщений"]],
 	userPerms: ["ManageMessages"],
-	botPerms: ["ManageMessages"],
+	botPerms: ["ManageMessages", "EmbedLinks"],
 	cooldown: 10000,
 };

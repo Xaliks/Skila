@@ -39,5 +39,6 @@ module.exports.help = {
 	category: "nsfw",
 	aliases: ["tits"],
 	examples: [["", "18+ картинка"]],
+	botPerms: ["EmbedLinks"],
 	cooldown: 5000,
 };

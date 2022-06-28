@@ -45,5 +45,6 @@ module.exports.help = {
 	category: "info",
 	aliases: ["statistics"],
 	examples: [["", "Информация о боте"]],
+	botPerms: ["EmbedLinks"],
 	cooldown: 5000,
 };

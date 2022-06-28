@@ -144,4 +144,5 @@ module.exports.help = {
 	category: "info",
 	aliases: ["server", "serverinfo", "si"],
 	examples: [["", "Информация о сервере"]],
+	botPerms: ["EmbedLinks"],
 };

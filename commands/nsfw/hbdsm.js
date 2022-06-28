@@ -29,5 +29,6 @@ module.exports.help = {
 	description: "Hentai 18+ картинка",
 	category: "nsfw",
 	examples: [["", "Hentai 18+ картинка"]],
+	botPerms: ["EmbedLinks"],
 	cooldown: 5000,
 };

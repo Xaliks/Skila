@@ -52,5 +52,6 @@ module.exports.help = {
 	usage: "[Новый префикс]",
 	examples: [["!", "Изменить префикс на `!`"]],
 	userPerms: ["ManageGuild"],
+	botPerms: ["EmbedLinks"],
 	cooldown: 15000,
 };
