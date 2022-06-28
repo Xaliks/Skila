@@ -35,7 +35,7 @@ module.exports.help = {
 	description: "Информация об эмодзи",
 	category: "info",
 	aliases: ["emojiinfo", "emoji", "ei"],
-	usage: ["<Эмодзи|ID>"],
+	usage: "<Эмодзи|ID>",
 	examples: [
 		["loading", "Информация об эмодзи с названием `loading`"],
 		["988094988640485386", "Информация об эмодзи с ID `988094988640485386`"],

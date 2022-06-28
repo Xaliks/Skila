@@ -77,7 +77,7 @@ module.exports.help = {
 	description: "Информация о пользователе с сайта [GitHub](https://github.com)",
 	category: "info",
 	aliases: ["gh"],
-	usage: ["Никнейм/Название"],
+	usage: "<Никнейм/Название>",
 	examples: [
 		["Xaliks", "Информация о пользователе с ником `Xaliks`"],
 		["ZeppelinBot", "Информация об организации с названием `ZeppelinBot`"],

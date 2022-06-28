@@ -49,7 +49,7 @@ module.exports.help = {
 	description: "Поменять префикс бота",
 	category: "settings",
 	aliases: ["pref"],
-	usage: ["[Новый префикс/reset]"],
+	usage: "[Новый префикс]",
 	examples: [["!", "Изменить префикс на `!`"]],
 	userPerms: ["ManageGuild"],
 	cooldown: 15000,

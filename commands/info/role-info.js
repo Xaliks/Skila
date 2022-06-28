@@ -30,7 +30,7 @@ module.exports.help = {
 	description: "Информация о роли",
 	category: "info",
 	aliases: ["roleinfo", "role", "ri"],
-	usage: ["<@Роль|ID>"],
+	usage: "<Роль|ID>",
 	examples: [
 		["981636078329012254", "Информация о роли с ID `981636078329012254`"],
 		["@Участник", "Информация о роли `Участник`"],

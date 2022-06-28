@@ -94,7 +94,7 @@ module.exports.help = {
 	description: "Информация о пользователе/участнике",
 	category: "info",
 	aliases: ["userinfo", "user", "ui"],
-	usage: ["[@Пользователь|ID]"],
+	usage: "[Пользователь|ID]",
 	examples: [
 		["", "Информация о вас"],
 		["700242512660398134", "Информация о `Xaliks#4622`"],

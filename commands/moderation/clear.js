@@ -86,7 +86,7 @@ module.exports.help = {
 	description: "Очистить сообщения",
 	category: "moderation",
 	aliases: ["prune", "purge"],
-	usage: ["<Кол-во сообщений>"],
+	usage: "<Кол-во сообщений>",
 	examples: [["10", "Очистить `10` сообщений"]],
 	userPerms: ["ManageMessages"],
 	botPerms: ["ManageMessages"],

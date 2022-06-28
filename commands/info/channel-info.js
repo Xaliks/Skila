@@ -93,7 +93,7 @@ module.exports.help = {
 	description: "Информация о канале",
 	category: "info",
 	aliases: ["channelinfo", "channel", "ci"],
-	usage: ["[#Канал|ID]"],
+	usage: "[#Канал|ID]",
 	examples: [
 		["", "Информация о текущем канале"],
 		["984772324056240148", "Информация о канале с ID `984772324056240148`"],

@@ -45,7 +45,7 @@ module.exports.run = (message, args) => {
 				new Embed()
 					.setThumbnail(bot.user.displayAvatarURL())
 					.setTitle("Список команд")
-					.setDescription(`Чтобы получить детальную информацию о команде или категории, нужно написать **\`${message.guild.cache.prefix}help ${this.help.usage[0]}\`**
+					.setDescription(`Чтобы получить детальную информацию о команде или категории, нужно написать **\`${message.guild.cache.prefix}help ${this.help.usage}\`**
 Например: **\`${message.guild.cache.prefix}help ${commands.random().help.name}\`** или **\`${message.guild.cache.prefix}help ${commands.random().help.category}\`**`)
 					.addFields(categories.map((category) => {
 						return {
@@ -82,7 +82,7 @@ module.exports.run = (message, args) => {
 					.setDescription(`Чтобы получить детальную информацию о команде, нужно написать **\`${message.guild.cache.prefix}help <Команда/Категория>\`**
 Например: **\`${message.guild.cache.prefix}help ${commands.filter((command) => command.help.category === category).random().help.name}\`**
 
-${commands.filter((command) => command.help.category === category).map((command) => `**\`${message.guild.cache.prefix}${command.help.name}${command.help.usage ? ` ${command.help.usage.join(" ")}` : ""}\`** — ${command.help.description}`).join("\n")}`)
+${commands.filter((command) => command.help.category === category).map((command) => `**\`${message.guild.cache.prefix}${command.help.name}${command.help.usage ? ` ${command.help.usage}` : ""}\`** — ${command.help.description}`).join("\n")}`)
 					.setFooter({ text: "[] — Необязательный аргумент\n<> — Обязательный аргумент" }),
 			],
 		});
@@ -91,8 +91,7 @@ ${commands.filter((command) => command.help.category === category).map((command)
 	// prettier-ignore
 	const embed = new Embed()
 		.setThumbnail(bot.user.displayAvatarURL())
-		.setAuthor({ name: nameOfCategory[command.category] })
-		.setTitle(command.name)
+		.setTitle(`${nameOfCategory[command.category]}\n\n${command.name}`)
 		.setDescription(`**__${command.description}__**\n\nИспользование: **\`${message.guild.cache.prefix}${command.name}`)
 		.addFields([
 			{
@@ -108,7 +107,7 @@ ${commands.filter((command) => command.help.category === category).map((command)
 		.setFooter({ text: `Задержка: ${bot.functions.time(command.cooldown || 3000)}` });
 
 	if (command.aliases?.length) embed.data.title += ` / ${command.aliases.join(" / ")}`;
-	if (command.usage) embed.data.description += ` ${command.usage.join(" ")}`;
+	if (command.usage) embed.data.description += ` ${command.usage}`;
 	embed.data.description += "`**";
 
 	if (command.botPerms?.length) {
@@ -134,7 +133,7 @@ module.exports.help = {
 	description: "Все команды бота",
 	category: "info",
 	aliases: ["h"],
-	usage: ["[Команда/Категория]"],
+	usage: "[Команда/Категория]",
 	examples: [
 		["", "Список со всеми командами бота"],
 		["ping", "Информация о команде `ping`"],
