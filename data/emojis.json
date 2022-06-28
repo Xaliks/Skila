@@ -47,5 +47,14 @@
 	"warning": "<:warning:990339241655566357>",
 	"settings": "<:settings:990340610747666462>",
 	"info": "<:info:990349218705199106>",
-	"tools": "<:tools:990356454982701096>"
+	"tools": "<:tools:990356454982701096>",
+	"link": "<:link:991062547539046450>",
+	"org_twitter": "<:twitter:991063877682855956>",
+	"github_company": "<:github_company:991068433917542440>",
+	"github_location": "<:github_location:991065020286775316>",
+	"github_mail": "<:github_mail:991069291623370772>",
+	"github_blog": "<:github_blog:991071719903101049>",
+	"github_gist": "<:github_gist:991071718187601970>",
+	"github_repo": "<:github_repo:991071716476338176>",
+	"github_people": "<:github_people:991072328278491196>"
 }

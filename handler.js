@@ -16,6 +16,8 @@ class Embed extends Discord.EmbedBuilder {
 	}
 
 	addField(name, value, inline = true) {
+		if (typeof name === "object") return super.addFields([name]);
+
 		return super.addFields([{ name, value, inline }]);
 	}
 }
