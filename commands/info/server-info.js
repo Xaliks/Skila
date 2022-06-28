@@ -57,7 +57,7 @@ ${emojis.moderationLevel} Уровень верификации: **\`${
 > ${emojis.sticker} Стикеров **\`${message.guild.stickers.cache.size}\`**
 > ${emojis.role} Ролей **\`${message.guild.roles.cache.size}\`**
 > ${emojis.channel_voice} Голосовой онлайн **\`${Intl.NumberFormat("ru-RU").format(
-				message.guild.voiceStates.cache.size,
+				message.guild.voiceStates.cache.filter((state) => state.channelId).size,
 			)}\`**
 > ${emojis.invite} Приглашений: **\`${message.guild.invites.cache.size}\`**`,
 			true,
