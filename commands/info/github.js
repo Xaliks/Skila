@@ -1,5 +1,5 @@
 const { Embed, escapeMarkdown } = require("discord.js");
-const fetch = require("node-fetch");
+const { fetch } = require("undici");
 const emojis = require("../../data/emojis.json");
 
 module.exports.run = async (message, args) => {

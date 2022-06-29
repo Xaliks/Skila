@@ -1,4 +1,4 @@
-const fetch = require("node-fetch");
+const { fetch } = require("undici");
 const shuffleArray = require("./shuffleArray");
 
 module.exports = async (urls) => {
