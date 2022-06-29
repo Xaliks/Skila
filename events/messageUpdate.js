@@ -10,8 +10,13 @@ module.exports = async (oldMessage, message) => {
 	}
 
 	if (!message.guild.cache) {
-		message.guild.cache = await bot.database.guild.findUnique({
+		message.guild.cache = await bot.database.guild.findFirst({
 			where: { guildId: message.guild.id },
+		});
+	}
+	if (!message.member.cache) {
+		message.member.cache = await bot.database.member.findFirst({
+			where: { guildId: message.guild.id, memberId: message.member.id },
 		});
 	}
 

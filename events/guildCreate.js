@@ -6,7 +6,7 @@ module.exports = async (guild) => {
 	Logger.log("BOT / GUILDS", `Зашёл на сервер ${guild.name}`);
 
 	if (!guild.cache) {
-		guild.cache = await bot.database.guild.findUnique({ where: { guildId: guild.id } });
+		guild.cache = await bot.database.guild.findFirst({ where: { guildId: guild.id } });
 	}
 
 	const owner = await bot.users.fetch(guild.ownerId).catch(() => null);

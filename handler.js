@@ -54,6 +54,7 @@ module.exports = () => {
 	bot.commands = new Discord.Collection();
 	bot.timestamps = new Map();
 	bot.functions = {};
+	bot.database = new PrismaClient();
 
 	for (const category of readdirSync("./commands")) {
 		for (const file of readdirSync(`./commands/${category}`)) {
@@ -86,34 +87,39 @@ module.exports = () => {
 		bot.functions[file.slice(0, -3)] = require(`./functions/${file}`);
 	}
 
-	const prisma = new PrismaClient();
-	bot.database = new Proxy(
-		{},
-		{
-			get(_, modelName) {
-				if (typeof prisma[modelName] === "object") {
-					return new Proxy(prisma[modelName], {
-						get(target, prop) {
-							if (typeof target[prop] === "function") {
-								return new Proxy(target[prop], {
-									async apply(_, __, args) {
-										const result = await target[prop](...args);
-										if (!result) {
-											if (prop === "findUnique") return defaultModels[modelName];
-										}
+	bot.database.$use(async (params, next) => {
+		let result = await next(params);
 
-										return result;
-									},
-								});
-							}
+		if (["update", "upsert", "findFirst"].includes(params.action)) {
+			if (Object.keys(result || {}).length) {
+				switch (params.model) {
+					case "Guild": {
+						const guild = await bot.guilds.fetch(result.guildId);
+						if (!guild) break;
 
-							return target[prop];
-						},
-					});
+						guild.cache = result;
+						bot.guilds.cache.set(guild.id, guild);
+						break;
+					}
+
+					case "Member": {
+						const guild = await bot.guilds.fetch(result.guildId);
+						if (!guild) break;
+						const member = await guild.members.fetch(result.memberId);
+						if (!member) break;
+
+						member.cache = result;
+						bot.guilds.cache.get(result.guildId).members.cache.set(member.id, member);
+						break;
+					}
+
+					default: {
+						break;
+					}
 				}
+			} else if (params.action === "findFirst") result = defaultModels[params.model];
+		}
 
-				return prisma[modelName];
-			},
-		},
-	);
+		return result;
+	});
 };
