@@ -1,7 +1,7 @@
 const { Embed } = require("discord.js");
 const apis = [
 	["https://nekobot.xyz/api/image?type=ass", "message"],
-	[`http://api.obutts.ru/butts/${Math.floor(Math.random() * 8512)}`, "0.preview"],
+	["http://api.obutts.ru/butts/0/1/random", "0.preview"],
 ];
 
 module.exports.run = async (message) => {

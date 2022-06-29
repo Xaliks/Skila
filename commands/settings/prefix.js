@@ -41,7 +41,6 @@ module.exports.run = async (message, args) => {
 		update: { prefix },
 		create: { guildId: message.guild.id, prefix },
 	});
-	message.guild.cache.prefix = prefix;
 };
 
 module.exports.help = {
