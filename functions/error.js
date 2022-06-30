@@ -7,7 +7,7 @@ module.exports = (message, text, command, embedOptions = {}) => {
 
 	if (!message.channel.permissionsFor(bot.user.id).has(permissions.Flags.EmbedLinks)) {
 		return message.reply({
-			content: `${emojis.mark_error} ${text}`,
+			content: `${emojis.mark_error} **Ошибка!**\n>>> ${text}`,
 		});
 	}
 

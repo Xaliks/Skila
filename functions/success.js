@@ -5,7 +5,7 @@ const permissions = require("../data/permissions");
 module.exports = (message, text, embedOptions = {}) => {
 	if (!message.channel.permissionsFor(bot.user.id).has(permissions.Flags.EmbedLinks)) {
 		return message.reply({
-			content: `${emojis.mark_success} ${text}`,
+			content: `${emojis.mark_success} **Успешно!**\n>>> ${text}`,
 		});
 	}
 
