@@ -8,13 +8,15 @@ generator client {
 }
 
 model Guild {
-  id      String  @id @default(auto()) @map("_id") @db.ObjectId
-  guildId String  @unique @map("guild_id")
-  prefix  String
+  id                 String   @id @default(auto()) @map("_id") @db.ObjectId
+  guildId            String   @unique @map("guild_id")
+  prefix             String   @default("ss!")
+  disabledCommands   String[] @map("disabled_commands")
+  disabledCategories String[] @map("disabled_categories")
 }
 
 model Member {
-  id       String  @id @default(auto()) @map("_id") @db.ObjectId
-  memberId String  @map("member_id")
-  guildId  String  @map("guild_id")
+  id       String @id @default(auto()) @map("_id") @db.ObjectId
+  guildId  String @map("guild_id")
+  memberId String @map("member_id")
 }

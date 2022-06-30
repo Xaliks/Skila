@@ -1,6 +1,7 @@
 const { Embed } = require("discord.js");
 const emojis = require("../../data/emojis.json");
 const permissions = require("../../data/permissions");
+const enabledCommands = require("../../data/enabledCommands.json");
 
 const nameOfCategory = {
 	images: `${emojis.image} Изображения`,
@@ -39,20 +40,53 @@ module.exports.run = (message, args) => {
 	});
 
 	if (!args.length) {
+		const randomCommand = commands
+			.filter((command) => !message.guild.cache.disabledCommands.includes(command.help.name))
+			.random();
+
 		return message.reply({
 			embeds: [
-				// prettier-ignore
 				new Embed()
 					.setThumbnail(bot.user.displayAvatarURL())
 					.setTitle("Список команд")
-					.setDescription(`Чтобы получить детальную информацию о команде или категории, нужно написать **\`${message.guild.cache.prefix}help ${this.help.usage}\`**
-Например: **\`${message.guild.cache.prefix}help ${commands.random().help.name}\`** или **\`${message.guild.cache.prefix}help ${commands.random().help.category}\`**`)
-					.addFields(categories.map((category) => {
-						return {
-							name: nameOfCategory[category],
-							value: commands.filter((command) => command.help.category === category).map((command) => `**\`${message.guild.cache.prefix}${command.help.name}\`**`).join(" "),
-						};
-					}))
+					.setDescription(
+						`Чтобы получить детальную информацию о команде или категории, нужно написать **\`${
+							message.guild.cache.prefix
+						}help ${this.help.usage}\`**
+Например: **\`${message.guild.cache.prefix}help ${randomCommand.help.name}\`** или **\`${
+							message.guild.cache.prefix
+						}help ${commands.random().help.category}\`**`,
+					)
+					.addFields(
+						categories.map((category) => {
+							const name = nameOfCategory[category];
+							const cmds = bot.commands.filter((command) => command.help.category === category);
+
+							if (message.guild.cache.disabledCategories.includes(category)) {
+								return {
+									name: `~~${name}~~`,
+									value: cmds
+										.map((command) => {
+											return enabledCommands.includes(command.help.name)
+												? `__**\`${message.guild.cache.prefix}${command.help.name}\`**__`
+												: `~~**\`${message.guild.cache.prefix}${command.help.name}\`**~~`;
+										})
+										.join(" "),
+								};
+							}
+
+							return {
+								name,
+								value: cmds
+									.map((command) => {
+										return message.guild.cache.disabledCommands.includes(command.help.name)
+											? `~~**\`${message.guild.cache.prefix}${command.help.name}\`**~~`
+											: `**\`${message.guild.cache.prefix}${command.help.name}\`**`;
+									})
+									.join(" "),
+							};
+						}),
+					)
 					.setFooter({ text: `Всего команд: ${commands.size}` }),
 			],
 		});

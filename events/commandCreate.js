@@ -1,5 +1,6 @@
 const { WebhookClient, Embed } = require("discord.js");
 const permissions = require("../data/permissions");
+const enabledCommands = require("../data/enabledCommands.json");
 
 const commandLog = new WebhookClient({ url: process.env.BOT_SERVER_WEBHOOK_COMMANDS });
 
@@ -19,6 +20,14 @@ module.exports = async (message, args, command) => {
 				]),
 		],
 	});
+
+	if (
+		message.guild.cache.disabledCommands.includes(command.help.name) ||
+		(!enabledCommands.includes(command.help.name) &&
+			message.guild.cache.disabledCategories.includes(command.help.category))
+	) {
+		return;
+	}
 
 	if (message.author.id !== process.env.BOT_OWNER) {
 		if (command.help.category === "owner") return;

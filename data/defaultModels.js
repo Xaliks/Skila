@@ -1,6 +1,8 @@
 module.exports = {
-	guild: {
+	Guild: {
 		prefix: process.env.BOT_PREFIX,
+		disabledCommands: [],
+		disabledCategories: [],
 	},
-	member: {},
+	Member: {},
 };
