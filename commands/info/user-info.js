@@ -84,6 +84,8 @@ module.exports.run = async (message, args) => {
 			true,
 		);
 	}
+
+	if (!member?.displayColor) embed.setColor(user.hexAccentColor);
 	embed.addField("Аккаунт создан", `<t:${parseInt(user.createdTimestamp / 1000)}:R>`, true);
 
 	message.reply({ embeds: [embed] });
