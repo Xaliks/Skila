@@ -1,5 +1,6 @@
 const { Embed, escapeMarkdown } = require("discord.js");
 const { fetch } = require("undici");
+const APIs = require("../../data/APIs.json");
 const emojis = require("../../data/emojis.json");
 
 module.exports.run = async (message, args) => {
@@ -7,7 +8,7 @@ module.exports.run = async (message, args) => {
 	if (!name) return bot.functions.error(message, "Пожалуйста, укажите пользователя!", this);
 
 	const user = await fetch(
-		`https://api.github.com/users/${encodeURIComponent(name.toLowerCase())}`,
+		`${APIs.info.github}/users/${encodeURIComponent(name.toLowerCase())}`,
 	).then((data) => data.json());
 	if (!("id" in user)) {
 		return bot.functions.error(

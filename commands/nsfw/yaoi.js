@@ -1,5 +1,6 @@
 const { Embed } = require("discord.js");
-const apis = [["https://nekobot.xyz/api/image?type=yaoi", "message"]];
+const APIs = require("../../data/APIs.json");
+const apis = [[`${APIs.nsfw.nekobot}/api/image?type=yaoi`, "message"]];
 
 module.exports.run = async (message) => {
 	if (!message.channel.nsfw) {

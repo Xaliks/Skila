@@ -1,0 +1,13 @@
+{
+	"nsfw": {
+		"nekobot": "https://nekobot.xyz",
+		"hmtai": "http://hmtai.herokuapp.com",
+		"obutts": "http://api.obutts.ru",
+		"media_obutts": "http://media.obutts.ru",
+		"oboobs": "http://api.oboobs.ru",
+		"media_oboobs": "http://media.oboobs.ru"
+	},
+	"info": {
+		"github": "https://api.github.com"
+	}
+}

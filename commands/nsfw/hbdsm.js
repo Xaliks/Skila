@@ -1,5 +1,6 @@
 const { Embed } = require("discord.js");
-const apis = [["http://hmtai.herokuapp.com/v2/bdsm", "url"]];
+const APIs = require("../../data/APIs.json");
+const apis = [[`${APIs.nsfw.hmtai}/v2/bdsm`, "url"]];
 
 module.exports.run = async (message) => {
 	if (!message.channel.nsfw) {
