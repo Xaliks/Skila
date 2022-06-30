@@ -27,13 +27,13 @@ module.exports.run = async (message, args) => {
 			where: { guildId: message.guild.id },
 			update: {
 				disabledCommands: message.guild.cache.disabledCommands.filter((cmd) => {
-					cmd !== command.help.name;
+					cmd !== command.name;
 				}),
 			},
 			create: {
 				guildId: message.guild.id,
 				disabledCommands: message.guild.cache.disabledCommands.filter((cmd) => {
-					cmd !== command.help.name;
+					cmd !== command.name;
 				}),
 			},
 		});
