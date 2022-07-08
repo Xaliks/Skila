@@ -1,13 +1,15 @@
 {
-	"nsfw": {
-		"nekobot": "https://nekobot.xyz",
-		"hmtai": "http://hmtai.herokuapp.com",
-		"obutts": "http://api.obutts.ru",
-		"media_obutts": "http://media.obutts.ru",
-		"oboobs": "http://api.oboobs.ru",
-		"media_oboobs": "http://media.oboobs.ru"
+	"nekobot": {
+		"url": "https://nekobot.xyz",
+		"commands": ["4k", "anal", "ass", "boobs", "hanal", "hass", "hboobs", "hentai", "porn", "pussy", "yaoi"]
 	},
-	"info": {
-		"github": "https://api.github.com"
-	}
+	"hmtai": {
+		"url": "http://hmtai.herokuapp.com",
+		"commands": ["hanal", "hass", "hass", "hbdsm", "hboobs", "hcum", "hentai", "hpussy"]
+	},
+	"obutts": { "url": "http://api.obutts.ru", "commands": ["ass"] },
+	"media_obutts": { "url": "http://media.obutts.ru", "commands": ["ass"] },
+	"oboobs": { "url": "http://api.oboobs.ru", "commands": ["boobs"] },
+	"media_oboobs": { "url": "http://media.oboobs.ru", "commands": ["boobs"] },
+	"github": { "url": "https://api.github.com", "commands": ["github"] }
 }

@@ -1,6 +1,6 @@
 const { Embed } = require("discord.js");
 const APIs = require("../../data/APIs.json");
-const apis = [[`${APIs.nsfw.hmtai}/v2/bdsm`, "url"]];
+const apis = [[`${APIs.hmtai.url}/v2/bdsm`, "url"]];
 
 module.exports.run = async (message) => {
 	if (!message.channel.nsfw) {

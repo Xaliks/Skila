@@ -1,8 +1,8 @@
 const { Embed } = require("discord.js");
 const APIs = require("../../data/APIs.json");
 const apis = [
-	[`${APIs.nsfw.nekobot}/api/image?type=boobs`, "message"],
-	[`${APIs.nsfw.oboobs}/boobs/0/1/random`, "0.preview"],
+	[`${APIs.nekobot.url}/api/image?type=boobs`, "message"],
+	[`${APIs.oboobs.url}/boobs/0/1/random`, "0.preview"],
 ];
 
 module.exports.run = async (message) => {
@@ -28,7 +28,7 @@ module.exports.run = async (message) => {
 	return message.reply({
 		embeds: [
 			new Embed().setImage(
-				image.startsWith("boobs_preview") ? `${APIs.nsfw.media_oboobs}/${image}` : image,
+				image.startsWith("boobs_preview") ? `${APIs.media_oboobs.url}/${image}` : image,
 			),
 		],
 	});

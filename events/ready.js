@@ -1,7 +1,9 @@
-const { ActivityType, Embed } = require("discord.js");
+const { ActivityType, Embed, WebhookClient } = require("discord.js");
 const { fetch } = require("undici");
 const { version } = require("../package.json");
 const APIs = require("../data/APIs.json");
+
+const statusWebhook = new WebhookClient({ url: process.env.BOT_SERVER_STATUS_WEBHOOK });
 
 module.exports = (client) => {
 	process.on("unhandledRejection", (error) => bot.functions.sendErrorLog(error));
@@ -27,39 +29,46 @@ module.exports = (client) => {
 	];
 
 	client.user.setStatus("online");
-	setInterval(() => {
+	setInterval(async () => {
 		client.user.setActivity(activities[Math.floor(Math.random() * activities.length)]);
 
-		client.guilds.cache
-			.get(process.env.BOT_SERVER)
-			?.channels.cache.get(process.env.BOT_SERVER_STATUS_CHANNEL)
-			?.messages.fetch(process.env.BOT_SERVER_STATUS_MESSAGE)
-			.then(async (msg) => {
-				if (msg.author.id !== bot.user.id) return;
-				let apis = "";
+		const statusEmbed = new Embed()
+			.setTitle("Статусы API")
+			.setThumbnail(client.user.displayAvatarURL())
+			.setFooter({ text: "Обновление было:" })
+			.setTimestamp(Date.now());
 
-				for (const category in APIs) {
-					apis += `\n**${bot.functions.toCapitalize(category)}**:`;
-					for (const API in APIs[category]) {
-						let status = "🟢";
-						await fetch(APIs[category][API]).catch(() => (status = "🔴"));
+		let apis = "";
+		for (const API in APIs) {
+			let status = "🟢";
+			await fetch(APIs[API].url).catch(() => (status = "🔴"));
 
-						apis += `\n> \`${status}\` **[${API}](${APIs[category][API]})**`;
-					}
-				}
+			apis += `\n> \`${status}\` [**${API}**](${APIs[API].url}) ||${APIs[API].commands
+				.map((cmd) => `\`${cmd}\``)
+				.join(" ")}||`;
+		}
 
-				msg.edit({
-					content: null,
-					embeds: [
-						new Embed()
-							.setTitle("Статусы API")
-							.setThumbnail(client.user.displayAvatarURL())
-							.setDescription(apis)
-							.setFooter({ text: "Обновление было:" })
-							.setTimestamp(Date.now()),
-					],
-				});
+		statusEmbed.setDescription(apis);
+
+		statusWebhook
+			.fetchMessage(process.env.BOT_SERVER_STATUS_MESSAGE)
+			.then(() => {
+				statusWebhook.editMessage(process.env.BOT_SERVER_STATUS_MESSAGE, { embeds: [statusEmbed] });
 			})
-			.catch(() => null);
+			.catch(() => {
+				Logger.warning(
+					"СТАТУСЫ",
+					"Не найдено сообщение со статусом `ENV.BOT_SERVER_STATUS_MESSAGE`. Создаю...",
+				);
+
+				statusWebhook.send({ embeds: [statusEmbed] }).then((msg) => {
+					Logger.success(
+						"СТАТУСЫ",
+						`Измените значение в \`ENV.BOT_SERVER_STATUS_MESSAGE\` на ${msg.id}`,
+					);
+
+					process.exit();
+				});
+			});
 	}, 20000);
 };

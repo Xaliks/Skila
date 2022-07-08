@@ -1,9 +1,9 @@
 const { Embed } = require("discord.js");
 const APIs = require("../../data/APIs.json");
 const apis = [
-	[`${APIs.nsfw.nekobot}/api/image?type=hentai`, "message"],
-	[`${APIs.nsfw.hmtai}/v2/hentai`, "url"],
-	[`${APIs.nsfw.hmtai}/v2/classic`, "url"],
+	[`${APIs.nekobot.url}/api/image?type=hentai`, "message"],
+	[`${APIs.hmtai.url}/v2/hentai`, "url"],
+	[`${APIs.hmtai.url}/v2/classic`, "url"],
 ];
 
 module.exports.run = async (message) => {

@@ -8,8 +8,9 @@ module.exports.run = async (message, args) => {
 	if (!name) return bot.functions.error(message, "Пожалуйста, укажите пользователя!", this);
 
 	const user = await fetch(
-		`${APIs.info.github}/users/${encodeURIComponent(name.toLowerCase())}`,
+		`${APIs.github.url}/users/${encodeURIComponent(name.toLowerCase())}`,
 	).then((data) => data.json());
+
 	if (!("id" in user)) {
 		return bot.functions.error(
 			message,

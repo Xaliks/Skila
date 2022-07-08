@@ -40,7 +40,7 @@ class Logger {
 		console.log(`[${this.color([32, 39])(category)}]`, ...message);
 	}
 
-	warn(category, ...message) {
+	warning(category, ...message) {
 		console.log(`[${this.color([33, 39])(category)}]`, ...message);
 	}
 }
