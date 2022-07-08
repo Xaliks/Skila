@@ -26,6 +26,7 @@ const validateNameOfCategory = {
 	mod: "moderation",
 	moderation: "moderation",
 	nsfw: "nsfw",
+	rp: "rolePlay",
 	rolePlay: "rolePlay",
 	settings: "settings",
 	utility: "utility",

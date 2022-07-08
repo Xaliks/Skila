@@ -1,4 +1,6 @@
 {
+	"nekos": { "url": "https://nekos.life", "commands": ["cuddle", "feed", "hug", "kiss", "pat", "slap", "smug", "tickle"] },
+	"nekolove": { "url": "https://neko-love.xyz", "commands": ["cry", "hug", "kiss", "pat", "slap", "smug"] },
 	"nekobot": {
 		"url": "https://nekobot.xyz",
 		"commands": ["4k", "anal", "ass", "boobs", "hanal", "hass", "hboobs", "hentai", "porn", "pussy", "yaoi"]
@@ -9,5 +11,6 @@
 	},
 	"obutts": { "url": "http://api.obutts.ru", "commands": ["ass"] },
 	"oboobs": { "url": "http://api.oboobs.ru", "commands": ["boobs"] },
+	"missapi": { "url": "https://miss--perssbest.repl.co", "commands": ["cry", "hug", "kill", "kiss"] },
 	"github": { "url": "https://api.github.com", "commands": ["github"] }
 }
