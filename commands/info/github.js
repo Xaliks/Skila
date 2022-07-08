@@ -51,9 +51,9 @@ module.exports.run = async (message, args) => {
 		.setFooter({ text: `ID: ${user.id}` });
 
 	if (user.company) {
-		embed.data.description += `\n> ${emojis.github_company} Организация: **[\`${
-			user.company
-		}\`](https://github.com/${user.company.slice(1)})**`;
+		embed.data.description += `\n> ${
+			emojis.github_company
+		} Организация: **[\`${user.company.trim()}\`](https://github.com/${user.company.slice(1)})**`;
 	}
 	if (user.location) {
 		embed.data.description += `\n> ${emojis.github_location} Расположение: **\`${user.location}\`**`;
