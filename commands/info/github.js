@@ -7,9 +7,13 @@ module.exports.run = async (message, args) => {
 	const name = args.shift();
 	if (!name) return bot.functions.error(message, "Пожалуйста, укажите пользователя!", this);
 
-	const user = await fetch(
-		`${APIs.github.url}/users/${encodeURIComponent(name.toLowerCase())}`,
-	).then((data) => data.json());
+	const user = await fetch(`${APIs.github.url}/users/${encodeURIComponent(name.toLowerCase())}`, {
+		headers: {
+			Authorization: `Basic ${Buffer.from(
+				`${process.env.GITHUB_CLIENT_ID}:${process.env.GITHUB_ACCESS_TOKEN}`,
+			).toString("base64")}`,
+		},
+	}).then((data) => data.json());
 
 	if (!("id" in user)) {
 		return bot.functions.error(
