@@ -13,7 +13,7 @@ module.exports.run = async (message, args) => {
 			user.flags
 				?.toArray()
 				.map((badge) => badges[badge])
-				.join(" ") || null,
+				.join(" ") || "\n",
 		)
 		.setFooter({ text: `ID: ${user.id}` });
 
