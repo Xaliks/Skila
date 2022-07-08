@@ -11,9 +11,7 @@ module.exports.run = async (message, args) => {
 					.setTitle("Префикс")
 					.setDescription(
 						`Текущий префикс: **\`${message.guild.cache.prefix}\`**
-Пример использования: **\`${message.guild.cache.prefix}${
-							bot.commands.filter((command) => command.help.category !== "owner").random().help.name
-						}\`**`,
+Пример использования: **\`${message.guild.cache.prefix}help\`**`,
 					)
 					.setFooter({ text: "Вместо префикса вы так же можете использовать упоминание бота" }),
 			],
@@ -30,9 +28,7 @@ module.exports.run = async (message, args) => {
 	bot.functions.success(
 		message,
 		`Вы успешно сменили префикс с **\`${message.guild.cache.prefix}\`** на **\`${prefix}\`**
-Пример использования: **\`${prefix}${
-			bot.commands.filter((command) => command.help.category !== "owner").random().help.name
-		}\`**`,
+Пример использования: **\`${prefix}help\`**`,
 		new Embed().setThumbnail(bot.user.displayAvatarURL()),
 	);
 
