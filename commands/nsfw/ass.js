@@ -28,7 +28,7 @@ module.exports.run = async (message) => {
 	return message.reply({
 		embeds: [
 			new Embed().setImage(
-				image.startsWith("butts_preview") ? `${APIs.media_obutts.url}/${image}` : image,
+				image.startsWith("butts_preview") ? `http://media.obutts.ru/${image}` : image,
 			),
 		],
 	});

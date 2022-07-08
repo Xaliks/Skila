@@ -40,8 +40,19 @@ module.exports = (client) => {
 
 		let apis = "";
 		for (const API in APIs) {
+			const options = { headers: {} };
+			if (API === "github") {
+				options.headers.Authorization = `Basic ${Buffer.from(
+					`${process.env.GITHUB_CLIENT_ID}:${process.env.GITHUB_ACCESS_TOKEN}`,
+				).toString("base64")}`;
+			}
+
 			let status = "🟢";
-			await fetch(APIs[API].url).catch(() => (status = "🔴"));
+			await fetch(APIs[API].url, options)
+				.then((data) => {
+					if (!data.ok) status = "🔴";
+				})
+				.catch(() => (status = "🔴"));
 
 			apis += `\n> \`${status}\` [**${API}**](${APIs[API].url}) ||${APIs[API].commands
 				.map((cmd) => `\`${cmd}\``)

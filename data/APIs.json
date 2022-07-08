@@ -8,8 +8,6 @@
 		"commands": ["hanal", "hass", "hass", "hbdsm", "hboobs", "hcum", "hentai", "hpussy"]
 	},
 	"obutts": { "url": "http://api.obutts.ru", "commands": ["ass"] },
-	"media_obutts": { "url": "http://media.obutts.ru", "commands": ["ass"] },
 	"oboobs": { "url": "http://api.oboobs.ru", "commands": ["boobs"] },
-	"media_oboobs": { "url": "http://media.oboobs.ru", "commands": ["boobs"] },
 	"github": { "url": "https://api.github.com", "commands": ["github"] }
 }
