@@ -20,9 +20,11 @@ module.exports = async (message) => {
 		});
 	}
 
-	const prefix = message.content.match(
-		new RegExp(`^(<@!?${bot.user.id}>|${message.guild.cache.prefix})`),
-	)?.[0];
+	let prefix = message.content.match(new RegExp(`^<@!?${bot.user.id}>`))?.[0];
+	if (!prefix && message.content.startsWith(message.guild.cache.prefix)) {
+		prefix = message.guild.cache.prefix;
+	}
+
 	if (prefix) {
 		const args = message.content.slice(prefix.length).trim().split(/ +/g);
 		const commandName = args.shift().toLowerCase();

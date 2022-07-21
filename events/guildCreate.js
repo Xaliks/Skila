@@ -3,8 +3,6 @@ const emojis = require("../data/emojis.json");
 const log = new WebhookClient({ url: process.env.BOT_SERVER_WEBHOOK_GUILDS });
 
 module.exports = async (guild) => {
-	Logger.log("BOT / GUILDS", `Зашёл на сервер ${guild.name}`);
-
 	if (!guild.cache) {
 		guild.cache = await bot.database.guild.findFirst({ where: { guildId: guild.id } });
 	}
