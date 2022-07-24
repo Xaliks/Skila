@@ -10,13 +10,13 @@ const userFlags = {
 	HypeSquadOnlineHouse2: emojis.badge_hypesquad_brilliance,
 	HypeSquadOnlineHouse3: emojis.badge_hypesquad_balance,
 	PremiumEarlySupporter: emojis.badge_earlySupported,
-	TeamPseudoUser: "",
+	TeamPseudoUser: "**Команда**",
 	BugHunterLevel2: emojis.badge_bugHunter_level_2,
 	VerifiedBot: emojis.badge_verified_bot_1 + emojis.badge_verified_bot_2,
 	VerifiedDeveloper: emojis.badge_verified_developer,
 	CertifiedModerator: emojis.badge_certifiedModerator,
-	BotHTTPInteractions: "",
-	Spammer: "",
+	BotHTTPInteractions: emojis.badge_supportsCommands,
+	Spammer: "**Спаммер**",
 };
 
 for (const userFlag in UserFlags) {

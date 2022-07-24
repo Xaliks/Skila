@@ -10,17 +10,14 @@ module.exports.run = async (message, args) => {
 		.setAuthor({ name: user.tag, iconURL: user.displayAvatarURL({ size: 4096 }) })
 		.setThumbnail(member?.avatar ? member.avatarURL() : user.displayAvatarURL())
 		.setDescription(
-			user.flags
+			`${user.flags
 				?.toArray()
 				.map((badge) => badges[badge])
-				.join(" ") || "\n",
+				.join(" | ")}
+${emojis.image} **[Аватар](${user.displayAvatarURL({ extension: "png", size: 4096 })})**`,
 		)
 		.setFooter({ text: `ID: ${user.id}` });
 
-	embed.data.description += `\n**[Аватар](${user.displayAvatarURL({
-		extension: "png",
-		size: 4096,
-	})})**`;
 	if (user.banner) embed.data.description += ` | **[Баннер](${user.bannerURL({ size: 4096 })})**`;
 	if (member?.avatar) {
 		embed.data.description += ` | **[Серверный аватар](${member.avatarURL({ size: 4096 })})**`;
