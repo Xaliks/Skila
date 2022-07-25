@@ -1,6 +1,6 @@
-const Embed = require("../system/structures/Embed");
-const emojis = require("../data/emojis.json");
-const permissions = require("../data/permissions");
+const Embed = require("../structures/Embed");
+const emojis = require("../../data/emojis.json");
+const permissions = require("../../data/permissions");
 
 module.exports = (message, text, command, embedOptions = {}) => {
 	if (command) bot.timestamps.delete(`${command.help.name}_${message.author.id}`);
