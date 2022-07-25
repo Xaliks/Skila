@@ -1,6 +1,6 @@
 const { escapeMarkdown } = require("discord.js");
 const { version } = require("../../package.json");
-const Embed = require("../../structures/Embed");
+const Embed = require("../../system/structures/Embed");
 
 module.exports.run = async (message) => {
 	message.reply({

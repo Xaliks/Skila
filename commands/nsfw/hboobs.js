@@ -1,4 +1,4 @@
-const Embed = require("../../structures/Embed");
+const Embed = require("../../system/structures/Embed");
 const APIs = require("../../data/APIs.json");
 const apis = [
 	[`${APIs.nekobot.url}/api/image?type=hboobs`, "message"],

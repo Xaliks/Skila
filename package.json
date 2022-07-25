@@ -8,7 +8,7 @@
 		"lint": "eslint . --ext .js"
 	},
 	"dependencies": {
-		"@prisma/client": "^4.0.0",
+		"@prisma/client": "^4.1.0",
 		"discord.js": "^14.0.0-dev.1656547803-27d8deb",
 		"dotenv": "^16.0.1"
 	},
@@ -16,7 +16,10 @@
 		"@casper124578/eslint-config": "^4.4.0",
 		"eslint": "^8.18.0",
 		"prettier": "^2.7.0",
-		"prisma": "^4.0.0"
+		"prisma": "^4.1.0"
+	},
+	"prisma": {
+		"schema": "system/prisma/schema.prisma"
 	},
 	"prettier": {
 		"printWidth": 123,

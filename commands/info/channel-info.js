@@ -1,5 +1,5 @@
 const { escapeMarkdown, Constants } = require("discord.js");
-const Embed = require("../../structures/Embed");
+const Embed = require("../../system/structures/Embed");
 const channelTypes = require("../../data/channelTypes");
 const regions = require("../../data/regions.json");
 

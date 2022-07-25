@@ -1,4 +1,4 @@
-const Embed = require("../structures/Embed");
+const Embed = require("../system/structures/Embed");
 const emojis = require("../data/emojis.json");
 const permissions = require("../data/permissions");
 

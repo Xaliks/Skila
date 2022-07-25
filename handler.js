@@ -1,7 +1,7 @@
 const { Collection } = require("discord.js");
 const { readdirSync } = require("node:fs");
 const { PrismaClient } = require("@prisma/client");
-const Logger = require("./structures/Logger");
+const Logger = require("./system/structures/Logger");
 const defaultModels = require("./data/defaultModels");
 
 module.exports = () => {
@@ -34,8 +34,8 @@ module.exports = () => {
 			Logger.error(`EVENTS / ${file.slice(0, -3)}`, error);
 		}
 	}
-	for (const file of readdirSync("./functions/")) {
-		bot.functions[file.slice(0, -3)] = require(`./functions/${file}`);
+	for (const file of readdirSync("./system/functions/")) {
+		bot.functions[file.slice(0, -3)] = require(`./system/functions/${file}`);
 	}
 
 	bot.database.$use(async (params, next) => {

@@ -1,4 +1,4 @@
-const Embed = require("../../structures/Embed");
+const Embed = require("../../system/structures/Embed");
 
 module.exports.run = async (message) => {
 	const ping = Date.now() - message.createdTimestamp;

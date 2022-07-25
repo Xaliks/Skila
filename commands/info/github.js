@@ -1,6 +1,6 @@
 const { escapeMarkdown } = require("discord.js");
 const { fetch } = require("undici");
-const Embed = require("../../structures/Embed");
+const Embed = require("../../system/structures/Embed");
 const APIs = require("../../data/APIs.json");
 const emojis = require("../../data/emojis.json");
 
