@@ -1,4 +1,4 @@
-const { Embed } = require("discord.js");
+const Embed = require("../../structures/Embed");
 
 module.exports.run = async (message) => {
 	const ping = Date.now() - message.createdTimestamp;

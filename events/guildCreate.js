@@ -1,5 +1,7 @@
-const { Embed, WebhookClient, Colors, Constants } = require("discord.js");
+const { WebhookClient, Colors, Constants } = require("discord.js");
+const Embed = require("../structures/Embed");
 const emojis = require("../data/emojis.json");
+
 const log = new WebhookClient({ url: process.env.BOT_SERVER_WEBHOOK_GUILDS });
 
 module.exports = async (guild) => {

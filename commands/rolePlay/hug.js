@@ -1,4 +1,4 @@
-const { Embed } = require("discord.js");
+const Embed = require("../../structures/Embed");
 const APIs = require("../../data/APIs.json");
 const apis = [
 	[`${APIs.nekos.url}/api/v2/img/hug`, "url"],

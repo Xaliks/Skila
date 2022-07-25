@@ -1,4 +1,5 @@
-const { Embed, escapeMarkdown } = require("discord.js");
+const { escapeMarkdown } = require("discord.js");
+const Embed = require("../../structures/Embed");
 const badges = require("../../data/badges");
 const emojis = require("../../data/emojis.json");
 const activityTypes = require("../../data/activityTypes");

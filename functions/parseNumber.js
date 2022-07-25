@@ -1,3 +1,3 @@
 module.exports = (number) => {
-	return Number(String(number).replace(/,| /g, ""));
+	return Number(String(number).replace(/,|_| /g, ""));
 };

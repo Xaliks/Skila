@@ -1,4 +1,4 @@
-const { Embed } = require("discord.js");
+const Embed = require("../../structures/Embed");
 
 module.exports.run = async (message, args) => {
 	const prefix = args.shift();

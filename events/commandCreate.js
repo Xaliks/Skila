@@ -1,4 +1,5 @@
-const { WebhookClient, Embed } = require("discord.js");
+const { WebhookClient } = require("discord.js");
+const Embed = require("../structures/Embed");
 const permissions = require("../data/permissions");
 const enabledCommands = require("../data/enabledCommands.json");
 

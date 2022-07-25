@@ -10,7 +10,6 @@ module.exports = {
 	},
 	globals: {
 		bot: "writable",
-		Logger: "writable",
 	},
 	rules: {
 		"promise/catch-or-return": "off",

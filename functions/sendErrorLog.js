@@ -1,4 +1,7 @@
-const { Embed, WebhookClient, Colors } = require("discord.js");
+const { WebhookClient, Colors } = require("discord.js");
+const Embed = require("../structures/Embed");
+const Logger = require("../structures/Logger");
+
 const errorLog = new WebhookClient({ url: process.env.BOT_SERVER_WEBHOOK_ERRORS });
 
 module.exports = (error, command, message) => {

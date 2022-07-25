@@ -1,4 +1,4 @@
-const { Embed } = require("discord.js");
+const Embed = require("../../structures/Embed");
 const emojis = require("../../data/emojis.json");
 const permissions = require("../../data/permissions");
 const enabledCommands = require("../../data/enabledCommands.json");

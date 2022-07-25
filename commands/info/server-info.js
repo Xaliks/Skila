@@ -1,4 +1,5 @@
-const { Embed, ChannelType, Constants } = require("discord.js");
+const { ChannelType, Constants } = require("discord.js");
+const Embed = require("../../structures/Embed");
 const emojis = require("../../data/emojis.json");
 const verificationLevels = {
 	0: "Отсутствует (0)",

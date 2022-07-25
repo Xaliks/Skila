@@ -1,6 +1,8 @@
-const { ActivityType, Embed, WebhookClient } = require("discord.js");
+const { ActivityType, WebhookClient } = require("discord.js");
 const { fetch } = require("undici");
 const { version } = require("../package.json");
+const Logger = require("../structures/Logger");
+const Embed = require("../structures/Embed");
 const APIs = require("../data/APIs.json");
 
 const statusWebhook = new WebhookClient({ url: process.env.BOT_SERVER_STATUS_WEBHOOK });

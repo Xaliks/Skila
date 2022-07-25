@@ -1,4 +1,4 @@
-const { Embed } = require("discord.js");
+const Embed = require("../../structures/Embed");
 const emojis = require("../../data/emojis.json");
 
 module.exports.run = async (message, args) => {
