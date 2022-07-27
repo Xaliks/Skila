@@ -17,7 +17,7 @@ module.exports.run = async (message, args) => {
 		.setThumbnail(emoji.url)
 		.setDescription(
 			`> ${emojis.emoji} Название: **\`${emoji.name}\`** (**\`${emoji.toString()}\`**)
-> ${emojis.member} Создатель: **\`${emoji.author.tag}\`**
+> ${emojis.member} Создатель: **\`${emoji.author?.tag || "Неизвестно"}\`**
 
 > \`${emoji.animated ? "✅" : "❌"}\` Анимирован? **${emoji.animated ? "Да" : "Нет"}**`,
 		)
