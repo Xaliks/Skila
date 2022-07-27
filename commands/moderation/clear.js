@@ -1,8 +1,11 @@
+const { Collection } = require("discord.js");
 const emojis = require("../../data/emojis.json");
 
 module.exports.run = async (message, args) => {
 	const count = parseInt(bot.functions.parseNumber(args.shift()));
-	if (!count) return bot.functions.error(message, "Укажите кол-во сообщений для очистки!", this);
+	if (isNaN(count)) {
+		return bot.functions.error(message, "Укажите кол-во сообщений для очистки!", this);
+	}
 	if (count < 1) {
 		return bot.functions.error(
 			message,
@@ -18,67 +21,78 @@ module.exports.run = async (message, args) => {
 		);
 	}
 
-	if (count <= 100) {
-		const messages = await message.channel.messages.fetch({
-			before: message.id,
-			limit: count,
-			force: true,
-			cache: false,
-		});
+	let user;
+	if (args.length) {
+		user = await bot.functions.findUser(message, args.join(" ")).then((result) => result[1]);
 
-		await message.channel.bulkDelete(messages, true).then((msgs) => {
-			message.delete();
-			message.channel
-				.send({
-					content: `${bot.functions.plural(msgs.size, [
-						"сообщение было успешно удалено",
-						"сообщения были успешно удалены",
-						"сообщений были успешно удалены",
-					])}!
-*Сообщения, которые были написаны более **2-х недель** назад были пропущены.*`,
-				})
-				.then((msg) => setTimeout(() => msg.delete().catch(() => null), 10_000));
-		});
-	} else {
-		const msg = await message.reply({
-			content: `${emojis.loading} Началась очистка сообщений. Пожалуйста, подождите.
-${emojis.loading} Сообщения, которые были написаны более **2-х недель** назад будут пропущены.`,
-		});
+		if (!user) {
+			const isSuccess = await bot.functions.waitForConfirm(
+				message.channel,
+				{
+					content: `Пользователь не найден!\`Удалить ${bot.functions.plural(count, [
+						"сообщение",
+						"сообщения",
+						"сообщений",
+					])} в чате?`,
+				},
+				{ restrictToId: message.author.id },
+			);
+			if (!isSuccess) return;
 
-		let lastMessageId = msg.id;
-		let messageCount = 0;
-		const repeats = Math.ceil(count / 100);
+			return this.run(message, [count]);
+		}
+	}
 
-		for (let i = 1; i <= repeats; ++i) {
-			const limit = i === repeats ? count - (i - 1) * 100 : 100;
-			const messages = await message.channel.messages.fetch({
-				before: lastMessageId,
-				limit,
+	const repliedMessage = await message.reply({
+		content: `${emojis.loading} Поиск сообщений... Пожалуйста, подождите.
+> Сообщения, отправленные более **2-х недель** назад будут пропущены.`,
+	});
+	const messages = new Collection();
+
+	// eslint-disable-next-line space-in-parens
+	for (; messages.size < count; ) {
+		const msgs = await message.channel.messages
+			.fetch({
+				before: messages.size ? messages.lastKey() : message.id,
+				limit: 100,
 				force: true,
 				cache: false,
-			});
+			})
+			.then((msgs) => msgs.filter((msg) => Date.now() - msg.createdTimestamp < 1_209_600_000));
 
-			await message.channel.bulkDelete(messages, true).then((msgs) => {
-				if (msgs.size === messages.size) {
-					lastMessageId = msgs.lastKey();
-					messageCount += msgs.size;
-				} else i = "a";
-			});
-		}
+		if (!msgs.size) break;
 
-		message.delete().catch(() => null);
-		msg.delete().catch(() => null);
+		msgs.each((msg) => {
+			if (messages.size < count && !msg.pinned) {
+				if (!user || msg.author.id === user.id) messages.set(msg.id, msg);
+			}
+		});
+	}
 
-		bot.functions.success(
-			message,
-			`${bot.functions.plural(messageCount, [
+	await repliedMessage
+		.edit({
+			content: `${emojis.loading} Удаление сообщений... Пожалуйста, подождите.
+> Сообщения, отправленные более **2-х недель** назад будут пропущены.`,
+		})
+		.catch(() => null);
+
+	const repeats = bot.functions.chunk(messages.toJSON(), 100);
+	for (let i = 0; i < repeats.length; ++i) {
+		await message.channel.bulkDelete(repeats[i]);
+	}
+	await message.delete().catch(() => null);
+
+	repliedMessage
+		.edit({
+			content: `${bot.functions.plural(messages.size, [
 				"сообщение было успешно удалено",
 				"сообщения были успешно удалены",
 				"сообщений были успешно удалены",
 			])}!
-*Сообщения, которые были написаны более **2-х недель** назад были пропущены.*`,
-		);
-	}
+> Сообщения, отправленные более **2-х недель** назад были пропущены.`,
+		})
+		.then((msg) => setTimeout(() => msg.delete().catch(() => null), 5_000))
+		.catch(() => null);
 };
 
 module.exports.help = {
@@ -86,8 +100,11 @@ module.exports.help = {
 	description: "Очистить сообщения",
 	category: "moderation",
 	aliases: ["prune", "purge"],
-	usage: "<Кол-во сообщений>",
-	examples: [["10", "Очистить `10` сообщений"]],
+	usage: "<Кол-во сообщений> [Пользователь|ID]",
+	examples: [
+		["10", "Очистить `10` сообщений"],
+		["107 @Xaliks", "Очистить `107` сообщений от пользователя `Xaliks`"],
+	],
 	userPerms: ["ManageMessages"],
 	botPerms: ["ManageMessages"],
 	cooldown: 10000,
