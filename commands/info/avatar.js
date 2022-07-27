@@ -67,10 +67,10 @@ module.exports.help = {
 	description: "Аватар пользователя",
 	category: "info",
 	aliases: ["ava", "av"],
-	usage: "[Пользователь/ID]",
+	usage: "[Пользователь|ID]",
 	examples: [
 		["", "Ваш аватар"],
-		["@Xaliks#4622", "Аватар пользователя `Xaliks#4622`"],
+		["@Xaliks", "Аватар пользователя `Xaliks`"],
 		[bot.user.id, "Аватар бота"],
 	],
 	botPerms: ["EmbedLinks"],
