@@ -1,7 +1,6 @@
 const plural = require("./plural");
 
-module.exports = (number) => {
-	const ms = Math.abs(number);
+module.exports = (ms, { shortFormat = false } = {}) => {
 	const seconds = Math.floor((ms / 1000) % 60);
 	const minutes = Math.floor((ms / 1000 / 60) % 60);
 	const hours = Math.floor((ms / 1000 / 60 / 60) % 24);
@@ -22,6 +21,12 @@ module.exports = (number) => {
 	return `${text[0]}, ${text[1]} и ${text[2]}`;
 
 	function time(name, time) {
+		if (shortFormat) {
+			const data = { y: "г", d: "дн", h: "ч", min: "мин", s: "сек", ms: "мс" };
+
+			return `${time} ${data[name]}`;
+		}
+
 		const data = {
 			y: ["год", "года", "лет"],
 			d: ["день", "дня", "дней"],
