@@ -73,7 +73,6 @@ module.exports.help = {
 	examples: [
 		["", "Ваш аватар"],
 		["@Xaliks", "Аватар пользователя `Xaliks`"],
-		[bot.user.id, "Аватар бота"],
 	],
 	botPerms: ["EmbedLinks"],
 };
