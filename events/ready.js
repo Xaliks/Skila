@@ -11,27 +11,26 @@ module.exports = (client) => {
 	process.on("unhandledRejection", (error) => bot.functions.sendErrorLog(error));
 	Logger.log("BOT", `Зашёл как ${client.user.tag}!`);
 
-	const activities = [
-		{
-			name: `${Intl.NumberFormat("ru-RU").format(client.guilds.cache.size)} ${bot.functions.plural(
-				client.guilds.cache.size,
-				["сервер", "сервера", "серверов"],
-				false,
-			)}!`,
-			type: ActivityType.Watching,
-		},
-		{
-			name: `Префикс — ${process.env.BOT_PREFIX}`,
-			type: ActivityType.Watching,
-		},
-		{
-			name: `Версия — ${version}`,
-			type: ActivityType.Watching,
-		},
-	];
-
 	client.user.setStatus("online");
 	setInterval(async () => {
+		const activities = [
+			{
+				name: `${bot.functions.plural(client.guilds.cache.size, [
+					"сервер",
+					"сервера",
+					"серверов",
+				])}!`,
+				type: ActivityType.Watching,
+			},
+			{
+				name: `Префикс — ${process.env.BOT_PREFIX}`,
+				type: ActivityType.Watching,
+			},
+			{
+				name: `Версия — ${version}`,
+				type: ActivityType.Watching,
+			},
+		];
 		client.user.setActivity(activities[Math.floor(Math.random() * activities.length)]);
 
 		const statusEmbed = new Embed()
