@@ -33,7 +33,7 @@ module.exports.run = async (message, args) => {
 		})
 		.join(" | ");
 
-	if (member.avatar) {
+	if (member?.avatar) {
 		components.push({ type: 1, components: [] });
 		embed.data.description += `\nСерверный аватар: ${extensions
 			.filter((extension) => !(!member.avatar.startsWith("a_") && extension === "gif"))
@@ -56,7 +56,7 @@ module.exports.run = async (message, args) => {
 		embed.setImage(member.avatarURL({ size: 4096 }));
 	} else embed.setImage(user.displayAvatarURL({ size: 4096 }));
 
-	if (member.nickname) embed.data.author.name += ` (${member.nickname})`;
+	if (member?.nickname) embed.data.author.name += ` (${member.nickname})`;
 
 	message.reply({
 		embeds: [embed],
