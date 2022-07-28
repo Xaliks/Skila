@@ -5,7 +5,7 @@ const apis = [[`${APIs.nekos.url}/api/v2/img/cuddle`, "url"]];
 module.exports.run = async (message, args) => {
 	if (!args.length) return bot.functions.error(message, "Пожалуйста, укажите участника!", this);
 
-	const [member] = await bot.functions.findUser(message, args.join(" "));
+	const { member } = await bot.functions.findUser(message, args.join(" "));
 	if (!member) return bot.functions.error(message, "Участник не найден!", this);
 
 	if (member.id === message.author.id) {

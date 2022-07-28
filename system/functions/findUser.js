@@ -1,18 +1,34 @@
-module.exports = async (message, query, returnAuthor = false) => {
+module.exports = async (
+	message,
+	query,
+	{ findMember = true, returnAuthorIfNotFound = false } = {},
+) => {
+	let user;
+	let member;
+
 	if (!query) {
-		if (returnAuthor) return [message.member, message.author];
-		return;
+		if (returnAuthorIfNotFound) {
+			user = await message.author.fetch(true);
+			member = await message.member.fetch(true);
+		}
+
+		return { member, user };
 	}
 
-	let member = message.mentions.members.first();
-	if (!member) {
-		query = query.replace(/@/g, "");
+	if (/\d{17,19}/.test(query)) {
+		const [id] = query.match(/\d{17,19}/);
 
-		if (/\d{17,19}/.test(query)) {
+		user = await bot.users.fetch(id, { force: true }).catch(() => undefined);
+
+		if (findMember && user) {
 			member = await message.guild.members
-				.fetch({ user: query.match(/\d{17,19}/)[0], force: true, withPresences: true })
+				.fetch({ user: id, force: true, withPresences: true })
 				.then((collection) => (collection.get ? undefined : collection));
-		} else if (/\S+#\d{4}$/.test(query)) {
+		}
+	}
+
+	if (findMember && !member) {
+		if (/\S+#\d{4}$/.test(query)) {
 			member = await message.guild.members
 				.fetch({ force: true, withPresences: true })
 				.then((collection) =>
@@ -23,13 +39,14 @@ module.exports = async (message, query, returnAuthor = false) => {
 				.fetch({ query, limit: 1, force: true, withPresences: true })
 				.then((collection) => collection.first());
 		}
+
+		if (member) user = member.user;
 	}
 
-	const user =
-		member?.user ||
-		message.mentions.users.first() ||
-		(await bot.users.fetch(query, { force: true }).catch(() => undefined));
+	if (!user && !member && returnAuthorIfNotFound) {
+		user = await message.author.fetch(true);
+		member = await message.member.fetch(true);
+	}
 
-	if (!user && !member && returnAuthor) return [message.member, message.author];
-	return [member, user];
+	return { user, member };
 };

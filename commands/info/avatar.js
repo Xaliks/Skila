@@ -2,7 +2,9 @@ const { ButtonBuilder, ButtonStyle } = require("discord.js");
 const Embed = require("../../system/structures/Embed");
 
 module.exports.run = async (message, args) => {
-	const [member, user] = await bot.functions.findUser(message, args.join(" "), true);
+	const { member, user } = await bot.functions.findUser(message, args.join(" "), {
+		returnAuthorIfNotFound: true,
+	});
 	const extensions = ["png", "jpg", "webp", "gif"];
 	const components = [{ type: 1, components: [] }];
 

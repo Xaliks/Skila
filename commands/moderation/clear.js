@@ -23,17 +23,17 @@ module.exports.run = async (message, args) => {
 
 	let user;
 	if (args.length) {
-		user = await bot.functions.findUser(message, args.join(" ")).then((result) => result[1]);
+		user = await bot.functions.findUser(message, args.join(" ")).then((result) => result.user);
 
 		if (!user) {
 			const isSuccess = await bot.functions.waitForConfirm(
 				message.channel,
 				{
-					content: `Пользователь не найден!\`Удалить ${bot.functions.plural(count, [
+					content: `Пользователь не найден! Удалить \`${bot.functions.plural(count, [
 						"сообщение",
 						"сообщения",
 						"сообщений",
-					])} в чате?`,
+					])}\` в чате?`,
 				},
 				{ restrictToId: message.author.id },
 			);
