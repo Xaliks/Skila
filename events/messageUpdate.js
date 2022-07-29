@@ -20,16 +20,18 @@ module.exports = async (oldMessage, message) => {
 		});
 	}
 
-	const prefix = message.content.match(
-		new RegExp(`^(<@!?${bot.user.id}>|${message.guild.cache.prefix})`),
-	)?.[0];
-	if (!prefix) return;
+	let prefix = message.content.match(new RegExp(`^<@!?${bot.user.id}>`))?.[0];
+	if (!prefix && message.content.startsWith(message.guild.cache.prefix)) {
+		prefix = message.guild.cache.prefix;
+	}
 
-	const args = message.content.slice(prefix.length).trim().split(/ +/g);
-	const commandName = args.shift().toLowerCase();
-	const command = bot.commands.find(
-		(command) => command.help.name === commandName || command.help.aliases?.includes(commandName),
-	);
+	if (prefix) {
+		const args = message.content.slice(prefix.length).trim().split(/ +/g);
+		const commandName = args.shift().toLowerCase();
+		const command = bot.commands.find(
+			(command) => command.help.name === commandName || command.help.aliases?.includes(commandName),
+		);
 
-	if (command) bot.emit("commandCreate", message, args, command);
+		if (command) bot.emit("commandCreate", message, args, command);
+	}
 };
