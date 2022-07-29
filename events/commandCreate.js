@@ -1,4 +1,5 @@
 const { WebhookClient } = require("discord.js");
+const { botOwnerId } = require("../config.json");
 const Embed = require("../system/structures/Embed");
 const permissions = require("../data/permissions");
 const enabledCommands = require("../data/enabledCommands.json");
@@ -30,7 +31,7 @@ module.exports = async (message, args, command) => {
 		return;
 	}
 
-	if (message.author.id !== process.env.BOT_OWNER) {
+	if (message.author.id !== botOwnerId) {
 		if (command.help.category === "owner") return;
 
 		// ------ Кулдаун ------

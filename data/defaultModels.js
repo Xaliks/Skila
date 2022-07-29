@@ -1,6 +1,8 @@
+const { botPrefix } = require("../config.json");
+
 module.exports = {
 	Guild: {
-		prefix: process.env.BOT_PREFIX,
+		prefix: botPrefix,
 		disabledCommands: [],
 		disabledCategories: [],
 	},
