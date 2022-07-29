@@ -1,6 +1,7 @@
 require("dotenv").config();
 
 const { Client, GatewayIntentBits, Options } = require("discord.js");
+const { version } = require("./package.json");
 
 global.bot = new Client({
 	intents: [
@@ -24,4 +25,6 @@ global.bot = new Client({
 	failIfNotExists: false,
 });
 
-global.bot.login(process.env.BOT_TOKEN).then(require("./handler"));
+global.bot
+	.login(process.env[`${version.endsWith("-dev") ? "DEV_" : ""}BOT_TOKEN`])
+	.then(require("./handler"));

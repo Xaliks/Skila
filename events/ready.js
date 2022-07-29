@@ -1,6 +1,7 @@
 const { ActivityType, WebhookClient } = require("discord.js");
 const { fetch } = require("undici");
 const { version } = require("../package.json");
+const { botPrefix } = require("../config.json");
 const Logger = require("../system/structures/Logger");
 const Embed = require("../system/structures/Embed");
 const APIs = require("../data/APIs.json");
@@ -23,7 +24,7 @@ module.exports = (client) => {
 				type: ActivityType.Watching,
 			},
 			{
-				name: `Префикс — ${process.env.BOT_PREFIX}`,
+				name: `Префикс — ${botPrefix}`,
 				type: ActivityType.Watching,
 			},
 			{
