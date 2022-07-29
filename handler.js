@@ -1,7 +1,6 @@
 const { Collection } = require("discord.js");
 const { readdirSync } = require("node:fs");
 const { PrismaClient } = require("@prisma/client");
-const { version } = require("./package.json");
 const Logger = require("./system/structures/Logger");
 const defaultModels = require("./data/defaultModels");
 
@@ -9,13 +8,7 @@ module.exports = () => {
 	bot.commands = new Collection();
 	bot.timestamps = new Map();
 	bot.functions = {};
-	bot.database = new PrismaClient({
-		datasources: {
-			db: {
-				url: process.env[`${version.endsWith("-dev") ? "DEV_" : ""}DATABASE_URL`],
-			},
-		},
-	});
+	bot.database = new PrismaClient();
 
 	for (const category of readdirSync("./commands")) {
 		for (const file of readdirSync(`./commands/${category}`)) {
