@@ -4,7 +4,10 @@ const channelTypes = require("../../data/channelTypes");
 const regions = require("../../data/regions.json");
 
 module.exports.run = async (message, args) => {
-	const channel = (await bot.functions.findChannel(message, args.join(" "))) || message.channel;
+	let channel = message.channel;
+	if (args.length) channel = await bot.functions.findChannel(message, args.join(" "));
+
+	if (!channel) return bot.functions.error(message, "Указанный канал не найден!", this);
 
 	const embed = new Embed()
 		.setAuthor({ name: "Информация о канале" })

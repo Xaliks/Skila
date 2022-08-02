@@ -5,9 +5,8 @@ const emojis = require("../../data/emojis.json");
 const activityTypes = require("../../data/activityTypes");
 
 module.exports.run = async (message, args) => {
-	const { member, user } = await bot.functions.findUser(message, args.join(" "), {
-		returnAuthorIfNotFound: true,
-	});
+	const { member, user } = await bot.functions.findUser(message, args.join(" "));
+	if (!user) return bot.functions.error(message, "Указанный пользователь не найден!", this);
 
 	const embed = new Embed()
 		.setAuthor({ name: user.tag, iconURL: user.displayAvatarURL({ size: 4096 }) })

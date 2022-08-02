@@ -1,6 +1,8 @@
 const Embed = require("../../system/structures/Embed");
 
 module.exports.run = async (message, args) => {
+	if (!args.length) return bot.functions.error(message, "Пожалуйста, укажите роль!", this);
+
 	const role = await bot.functions.findRole(message, args.join(" "));
 	if (!role) return bot.functions.error(message, "Данной роли не существует!", this);
 

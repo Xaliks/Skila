@@ -2,22 +2,24 @@ const Embed = require("../../system/structures/Embed");
 const emojis = require("../../data/emojis.json");
 
 module.exports.run = async (message, args) => {
-	await message.guild.emojis.fetch();
+	if (!args.length) return bot.functions.error(message, "Пожалуйста, укажите эмодзи", this);
 
-	const emoji = message.guild.emojis.cache.find((emoji) => {
+	const guildEmojis = await message.guild.emojis.fetch();
+	const emoji = guildEmojis.find((emoji) => {
 		return (
 			emoji.id === args.join("").match(/\d{17,19}/)?.[0] ||
 			emoji.name.toLowerCase().startsWith(args.join("_").toLowerCase())
 		);
 	});
-	if (!emoji) return bot.functions.error(message, "Данный эмодзи не найден!", this);
+	if (!emoji) return bot.functions.error(message, "Указанный эмодзи не найден!", this);
 
+	const emojiAuthor = await emoji.fetchAuthor().catch(() => null);
 	const embed = new Embed()
 		.setAuthor({ name: "Информация об эмодзи" })
 		.setThumbnail(emoji.url)
 		.setDescription(
 			`> ${emojis.emoji} Название: **\`${emoji.name}\`** (**\`${emoji.toString()}\`**)
-> ${emojis.member} Создатель: **\`${emoji.author?.tag || "Неизвестно"}\`**
+> ${emojis.member} Создатель: **\`${emojiAuthor?.tag || "Неизвестно"}\`**
 
 > \`${emoji.animated ? "✅" : "❌"}\` Анимирован? **${emoji.animated ? "Да" : "Нет"}**`,
 		)
