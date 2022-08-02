@@ -1,8 +1,8 @@
 const { WebhookClient } = require("discord.js");
-const { botOwnerId } = require("../config.json");
-const Embed = require("../system/structures/Embed");
-const permissions = require("../data/permissions");
-const enabledCommands = require("../data/enabledCommands.json");
+const { botOwnerId } = require("../../config.json");
+const Embed = require("../../system/structures/Embed");
+const permissions = require("../../data/permissions");
+const enabledCommands = require("../../data/enabledCommands.json");
 
 const commandLog = new WebhookClient({ url: process.env.BOT_SERVER_WEBHOOK_COMMANDS });
 

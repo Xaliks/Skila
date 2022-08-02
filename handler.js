@@ -17,23 +17,34 @@ module.exports = () => {
 
 				bot.commands.set(command.help.name, command);
 				Logger.log(
-					`COMMANDS / ${category.toUpperCase()}`,
+					`COMMANDS | ${category.toUpperCase()}`,
 					`Загружена команда ${Logger.color([36, 39])(command.help.name)}`,
 				);
 			} catch (error) {
-				Logger.error(`COMMANDS / ${category.toUpperCase()} / ${file.slice(0, -3)}`, error);
+				Logger.error(`COMMANDS | ${category.toUpperCase()} / ${file.slice(0, -3)}`, error);
 			}
 		}
 	}
-	for (const file of readdirSync("./events/")) {
-		try {
-			bot.on(file.slice(0, -3), require(`./events/${file}`));
+	for (const category of readdirSync("./events")) {
+		for (const file of readdirSync(`./events/${category}`)) {
+			const eventName = file.slice(0, -3);
 
-			Logger.log("EVENTS", `Загружен ивент ${Logger.color([36, 39])(file.slice(0, -3))}`);
-		} catch (error) {
-			Logger.error(`EVENTS / ${file.slice(0, -3)}`, error);
+			try {
+				// if (category === "music") bot.musicManager.on(eventName, require(`./events/${file}`));
+				// else bot.on(eventName, require(`./events/${file}`));
+
+				bot.on(eventName, require(`./events/${category}/${file}`));
+
+				Logger.log(
+					`EVENTS | ${category.toUpperCase()}`,
+					`Загружен ивент ${Logger.color([36, 39])(eventName)}`,
+				);
+			} catch (error) {
+				Logger.error(`EVENTS | ${category.toUpperCase()} / ${eventName}`, error);
+			}
 		}
 	}
+
 	for (const file of readdirSync("./system/functions/")) {
 		bot.functions[file.slice(0, -3)] = require(`./system/functions/${file}`);
 	}
