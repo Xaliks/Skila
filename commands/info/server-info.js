@@ -105,7 +105,7 @@ ${emojis.moderationLevel} Уровень верификации: **\`${
 		})})`;
 	}
 	if (message.guild.splash) {
-		embed.data.description += `\n> ${emojis.image} [Иконка](${message.guild.splashURL({
+		embed.data.description += `\n> ${emojis.image} [Сплеш](${message.guild.splashURL({
 			extension: "png",
 			size: 4096,
 		})})`;
