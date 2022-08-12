@@ -16,15 +16,15 @@ module.exports.run = async (message, args) => {
 		)
 		.setFooter({ text: `ID: ${user.id}` });
 
+	if (user.banner) embed.data.description += ` | **[Баннер](${user.bannerURL({ size: 4096 })})**`;
+	if (member?.avatar) {
+		embed.data.description += ` | **[Серверный аватар](${member.avatarURL({ size: 4096 })})**`;
+	}
 	if (user.flags?.bitfield) {
 		embed.data.description += `\n${user.flags
 			.toArray()
 			.map((badge) => badges[badge])
 			.join(" | ")}`;
-	}
-	if (user.banner) embed.data.description += ` | **[Баннер](${user.bannerURL({ size: 4096 })})**`;
-	if (member?.avatar) {
-		embed.data.description += ` | **[Серверный аватар](${member.avatarURL({ size: 4096 })})**`;
 	}
 
 	if (member) {
@@ -65,7 +65,7 @@ module.exports.run = async (message, args) => {
 				.slice(0, -1);
 
 			embed.addField(`Роли [\`${roles.length}\`]`, roles.join(" "), false);
-		}
+		} else embed.addField("\u2063", "\u2063");
 
 		let num = 1;
 		if (message.guild.ownerId !== user.id) {
