@@ -5,7 +5,9 @@ const emojis = require("../../data/emojis.json");
 const activityTypes = require("../../data/activityTypes");
 
 module.exports.run = async (message, args) => {
-	const { member, user } = await bot.functions.findUser(message, args.join(" "));
+	const { member, user } = await bot.functions.findUser(message, args.join(" "), {
+		returnAuthorIfNoQuery: true,
+	});
 	if (!user) return bot.functions.error(message, "Указанный пользователь не найден!", this);
 
 	const embed = new Embed()
@@ -24,6 +26,7 @@ module.exports.run = async (message, args) => {
 		embed.data.description += `\n${user.flags
 			.toArray()
 			.map((badge) => badges[badge])
+			.filter((badge) => badge)
 			.join(" | ")}`;
 	}
 
@@ -65,7 +68,7 @@ module.exports.run = async (message, args) => {
 				.slice(0, -1);
 
 			embed.addField(`Роли [\`${roles.length}\`]`, roles.join(" "), false);
-		} else embed.addField("\u2063", "\u2063");
+		} else embed.addField("\u2063", "\u2063", false);
 
 		let num = 1;
 		if (message.guild.ownerId !== user.id) {

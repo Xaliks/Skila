@@ -1,15 +1,19 @@
 module.exports = async (
 	message,
 	query,
-	{ findMember = true, returnAuthorIfNotFound = false } = {},
+	{
+		findMember = true,
+		returnAuthorIfNotFound = false,
+		returnAuthorIfNoQuery = returnAuthorIfNotFound,
+	} = {},
 ) => {
 	let user;
 	let member;
 
 	if (!query) {
-		if (returnAuthorIfNotFound) {
+		if (returnAuthorIfNoQuery) {
 			user = await message.author.fetch(true);
-			member = await message.member.fetch(true);
+			if (findMember) member = await message.member.fetch(true);
 		}
 
 		return { member, user };
@@ -25,6 +29,8 @@ module.exports = async (
 				.fetch({ user: id, force: true, withPresences: true })
 				.then((collection) => (collection.get ? undefined : collection));
 		}
+
+		return { user, member };
 	}
 
 	if (findMember && !member) {
