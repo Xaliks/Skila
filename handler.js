@@ -1,14 +1,27 @@
 const { Collection } = require("discord.js");
 const { readdirSync } = require("node:fs");
 const { PrismaClient } = require("@prisma/client");
+const { MusicManager } = require("./system/structures/Lavalink");
 const Logger = require("./system/structures/Logger");
 const defaultModels = require("./data/defaultModels");
 
-module.exports = () => {
+module.exports = async () => {
 	bot.commands = new Collection();
 	bot.timestamps = new Map();
 	bot.functions = {};
 	bot.database = new PrismaClient();
+	bot.musicManager = new MusicManager({
+		nodes: JSON.parse(process.env.BOT_LAVA_NODES),
+		clientId: bot.user.id,
+		clientName: bot.user.username,
+		shardCount: 1,
+		send(packet) {
+			bot.guilds.cache.get(packet.d.guild_id).shard.send(packet);
+		},
+	});
+
+	await bot.musicManager.connect();
+	bot.on("raw", bot.musicManager.updateVoiceState);
 
 	for (const category of readdirSync("./commands")) {
 		for (const file of readdirSync(`./commands/${category}`)) {
@@ -30,10 +43,9 @@ module.exports = () => {
 			const eventName = file.slice(0, -3);
 
 			try {
-				// if (category === "music") bot.musicManager.on(eventName, require(`./events/${file}`));
-				// else bot.on(eventName, require(`./events/${file}`));
-
-				bot.on(eventName, require(`./events/${category}/${file}`));
+				if (category === "music") {
+					bot.musicManager.on(eventName, require(`./events/${category}/${file}`));
+				} else bot.on(eventName, require(`./events/${category}/${file}`));
 
 				Logger.log(
 					`EVENTS | ${category.toUpperCase()}`,
