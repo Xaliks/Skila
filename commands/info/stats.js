@@ -25,9 +25,9 @@ module.exports.run = async (message) => {
 					},
 					{
 						name: "\u2063",
-						value: `Время ответа на команды: **\`${bot.functions.time(
-							Date.now() - (message.editedTimestamp || message.createdTimestamp),
-						)}.\` мс.**
+						value: `Время ответа на команды: **\`${
+							Date.now() - (message.editedTimestamp || message.createdTimestamp)
+						} мс.\`**
 Время работы: **<t:${parseInt((Date.now() - bot.uptime) / 1000)}:R>**
 Версия: **\`${version}\`**`,
 						inline: true,
