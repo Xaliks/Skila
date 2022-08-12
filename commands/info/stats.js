@@ -41,7 +41,7 @@ module.exports.help = {
 	name: "stats",
 	description: "Информация о боте",
 	category: "info",
-	aliases: ["statistics"],
+	aliases: ["statistics", "bot", "botinfo", "bot-info"],
 	examples: [["", "Информация о боте"]],
 	botPerms: ["EmbedLinks"],
 	cooldown: 5000,
