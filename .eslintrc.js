@@ -16,5 +16,7 @@ module.exports = {
 		"promise/no-nesting": "off",
 		"no-eval": "off",
 		"no-restricted-globals": "off",
+		"capitalized-comments": "off",
+		"no-unused-vars": "off",
 	},
 };

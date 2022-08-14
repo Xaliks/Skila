@@ -1,5 +1,5 @@
-/* eslint-disable no-unused-vars */
 const Discord = require("discord.js");
+const Undici = require("undici");
 
 module.exports.run = async (message, args) => {
 	try {
