@@ -1,6 +1,6 @@
 const Embed = require("../../system/structures/Embed");
 const APIs = require("../../data/APIs.json");
-const apis = [[`${APIs.missapi.url}/api/v2/kill`, "url"]];
+const apis = [[`${APIs.missapi.url}/api/v2/kill`, "image"]];
 
 module.exports.run = async (message, args) => {
 	if (!args.length) return bot.functions.error(message, "Пожалуйста, укажите участника!", this);
