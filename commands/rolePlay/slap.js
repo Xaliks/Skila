@@ -1,10 +1,6 @@
+const { readdirSync, readFileSync } = require("node:fs");
 const Embed = require("../../system/structures/Embed");
 const { botServerInvite } = require("../../config.json");
-const APIs = require("../../data/APIs.json");
-const apis = [
-	[`${APIs.nekos.url}/api/v2/img/slap`, "url"],
-	[`${APIs.nekolove.url}/api/v1/slap`, "url"],
-];
 
 module.exports.run = async (message, args) => {
 	if (!args.length) return bot.functions.error(message, "Пожалуйста, укажите участника!", this);
@@ -19,17 +15,24 @@ module.exports.run = async (message, args) => {
 		);
 	}
 
-	const image = await bot.functions.fetchDataOfValidURLS(apis);
-	if (!image) {
-		return bot.functions.error(
-			message,
-			`Произошла ошибка на стороне сервиса картинок! Пожалуйста, используйте команду позже или обратитесь на [сервер поддержки](${botServerInvite}).`,
-		);
-	}
-
 	return message.reply({
+		content: `${message.author} даёт пощёчину ${member}`,
 		embeds: [
-			new Embed().setDescription(`${message.author} даёт пощёчину ${member}`).setImage(image),
+			new Embed().setImage(`attachment://${this.help.name}.gif`).setFooter({
+				text: `Для добавления своей gif-картинки, Вы можете обратиться на сервер поддержки
+${botServerInvite}`,
+			}),
+		],
+		files: [
+			{
+				name: `${this.help.name}.gif`,
+				attachment: readFileSync(
+					`./data/images/${this.help.name}/${readdirSync(
+						`./data/images/${this.help.name}`,
+					).random()}`,
+				),
+				description: this.help.description,
+			},
 		],
 	});
 };

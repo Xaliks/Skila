@@ -1,8 +1,7 @@
 const { fetch } = require("undici");
-const shuffleArray = require("./shuffleArray");
 
 module.exports = async (urls) => {
-	shuffleArray(urls);
+	urls.shuffle();
 	let req;
 
 	for (const [url, path] of urls) {

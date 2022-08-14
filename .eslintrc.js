@@ -18,5 +18,6 @@ module.exports = {
 		"no-restricted-globals": "off",
 		"capitalized-comments": "off",
 		"no-unused-vars": "off",
+		"no-extend-native": "off",
 	},
 };
