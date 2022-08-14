@@ -1,4 +1,5 @@
 const Embed = require("../../system/structures/Embed");
+const { botServerInvite } = require("../../config.json");
 const APIs = require("../../data/APIs.json");
 const apis = [[`${APIs.nekobot.url}/api/image?type=yaoi`, "message"]];
 
@@ -18,7 +19,7 @@ module.exports.run = async (message) => {
 	if (!image) {
 		return bot.functions.error(
 			message,
-			"Произошла ошибка на стороне сервиса картинок! Пожалуйста, используйте команду позже.",
+			`Произошла ошибка на стороне сервиса картинок! Пожалуйста, используйте команду позже или обратитесь на[сервер поддержки](${botServerInvite}).`,
 		);
 	}
 

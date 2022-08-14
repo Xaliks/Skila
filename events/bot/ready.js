@@ -4,6 +4,7 @@ const { version } = require("../../package.json");
 const { botPrefix } = require("../../config.json");
 const Logger = require("../../system/structures/Logger");
 const Embed = require("../../system/structures/Embed");
+const { botServerInvite } = require("../../config.json");
 const APIs = require("../../data/APIs.json");
 
 const statusWebhook = new WebhookClient({ url: process.env.BOT_SERVER_STATUS_WEBHOOK });
