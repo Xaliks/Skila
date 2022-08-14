@@ -4,7 +4,6 @@ const { version } = require("../../package.json");
 const { botPrefix } = require("../../config.json");
 const Logger = require("../../system/structures/Logger");
 const Embed = require("../../system/structures/Embed");
-const { botServerInvite } = require("../../config.json");
 const APIs = require("../../data/APIs.json");
 
 const statusWebhook = new WebhookClient({ url: process.env.BOT_SERVER_STATUS_WEBHOOK });
@@ -35,54 +34,39 @@ module.exports = (client) => {
 		];
 		client.user.setActivity(activities[Math.floor(Math.random() * activities.length)]);
 
-		const statusEmbed = new Embed()
-			.setTitle("Статусы API")
-			.setThumbnail(client.user.displayAvatarURL())
-			.setFooter({ text: "Обновление было:" })
-			.setTimestamp(Date.now());
+		if (process.env.BOT_SERVER_STATUS_MESSAGE) {
+			const statusEmbed = new Embed()
+				.setTitle("Статусы API")
+				.setThumbnail(client.user.displayAvatarURL())
+				.setFooter({ text: "Обновление было:" })
+				.setTimestamp(Date.now());
 
-		let apis = "";
-		for (const API in APIs) {
-			const options = { headers: {} };
-			if (API === "github") {
-				options.headers.Authorization = `Basic ${Buffer.from(
-					`${process.env.GITHUB_CLIENT_ID}:${process.env.GITHUB_ACCESS_TOKEN}`,
-				).toString("base64")}`;
+			let apis = "";
+			for (const API in APIs) {
+				const options = { headers: {} };
+				if (API === "github") {
+					options.headers.Authorization = `Basic ${Buffer.from(
+						`${process.env.GITHUB_CLIENT_ID}:${process.env.GITHUB_ACCESS_TOKEN}`,
+					).toString("base64")}`;
+				}
+
+				let status = "🟢";
+				await fetch(APIs[API].url, options)
+					.then((data) => {
+						if (!data.ok) status = "🔴";
+					})
+					.catch(() => (status = "🔴"));
+
+				apis += `\n> \`${status}\` [**${API}**](${APIs[API].url}) ||${APIs[API].commands
+					.map((cmd) => `\`${cmd}\``)
+					.join(" ")}||`;
 			}
 
-			let status = "🟢";
-			await fetch(APIs[API].url, options)
-				.then((data) => {
-					if (!data.ok) status = "🔴";
-				})
-				.catch(() => (status = "🔴"));
+			statusEmbed.setDescription(apis);
 
-			apis += `\n> \`${status}\` [**${API}**](${APIs[API].url}) ||${APIs[API].commands
-				.map((cmd) => `\`${cmd}\``)
-				.join(" ")}||`;
-		}
-
-		statusEmbed.setDescription(apis);
-
-		statusWebhook
-			.fetchMessage(process.env.BOT_SERVER_STATUS_MESSAGE)
-			.then(() => {
+			statusWebhook.fetchMessage(process.env.BOT_SERVER_STATUS_MESSAGE).then(() => {
 				statusWebhook.editMessage(process.env.BOT_SERVER_STATUS_MESSAGE, { embeds: [statusEmbed] });
-			})
-			.catch(() => {
-				Logger.warning(
-					"СТАТУСЫ",
-					"Не найдено сообщение со статусом `ENV.BOT_SERVER_STATUS_MESSAGE`. Создаю...",
-				);
-
-				statusWebhook.send({ embeds: [statusEmbed] }).then((msg) => {
-					Logger.success(
-						"СТАТУСЫ",
-						`Измените значение в \`ENV.BOT_SERVER_STATUS_MESSAGE\` на ${msg.id}`,
-					);
-
-					process.exit();
-				});
 			});
+		}
 	}, 20000);
 };

@@ -1,0 +1,6 @@
+{
+	"botPrefix": "Префикс бота",
+	"botOwnerId": "ID владельца бота",
+	"botServerId": "ID сервера бота",
+	"botServerInvite": "Ссылка на сервер бота"
+}
