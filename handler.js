@@ -21,7 +21,14 @@ module.exports = async () => {
 	bot.commands = new Collection();
 	bot.timestamps = new Map();
 	bot.functions = {};
-	bot.database = new PrismaClient();
+	bot.database = new PrismaClient({
+		datasources: {
+			db: {
+				url:
+					process.env.DEV_MODE === "true" ? process.env.DEV_DATABASE_URL : process.env.DATABASE_URL,
+			},
+		},
+	});
 	bot.musicManager = new MusicManager({
 		nodes: JSON.parse(process.env.BOT_LAVA_NODES),
 		clientId: bot.user.id,
@@ -34,6 +41,9 @@ module.exports = async () => {
 
 	await bot.musicManager.connect();
 	bot.on("raw", bot.musicManager.updateVoiceState);
+	if (process.env.DEBUG_MODE === "true") {
+		bot.on("debug", (data) => Logger.log("EVENTS | DEBUG", data));
+	}
 
 	for (const category of readdirSync("./commands")) {
 		for (const file of readdirSync(`./commands/${category}`)) {
@@ -50,6 +60,7 @@ module.exports = async () => {
 			}
 		}
 	}
+	console.log("\n");
 	for (const category of readdirSync("./events")) {
 		for (const file of readdirSync(`./events/${category}`)) {
 			const eventName = file.slice(0, -3);
@@ -68,12 +79,15 @@ module.exports = async () => {
 			}
 		}
 	}
-
+	console.log("\n");
 	for (const file of readdirSync("./system/functions/")) {
 		bot.functions[file.slice(0, -3)] = require(`./system/functions/${file}`);
 	}
 
 	bot.database.$use(async (params, next) => {
+		if (process.env.DEBUG_MODE === "true") {
+			Logger.log(`DATABASE | ${params.action}`, params);
+		}
 		let result = await next(params);
 
 		if (["update", "upsert", "findFirst"].includes(params.action)) {

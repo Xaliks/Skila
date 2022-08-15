@@ -69,7 +69,6 @@ class Node {
 				else if (data instanceof ArrayBuffer) data = Buffer.from(data);
 
 				const payload = JSON.parse(data.toString());
-				console.log(payload);
 				if (!payload.op) return;
 
 				if (payload.op === "stats") {
@@ -79,7 +78,7 @@ class Node {
 
 				delete payload.op;
 
-				this.manager.emit("nodeRaw", payload);
+				this.manager.emit("nodeRaw", this, payload);
 				if (payload.guildId && this.manager.players.has(payload.guildId)) {
 					this.manager.players.get(payload.guildId).emit(payload.op, payload);
 				}

@@ -28,5 +28,5 @@ global.bot = new Client({
 });
 
 global.bot
-	.login(process.env[`${version.endsWith("-dev") ? "DEV_" : ""}BOT_TOKEN`])
+	.login(process.env.DEV_MODE === "true" ? process.env.DEV_BOT_TOKEN : process.env.BOT_TOKEN)
 	.then(require("./handler"));
