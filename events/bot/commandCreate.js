@@ -1,4 +1,4 @@
-const { WebhookClient } = require("discord.js");
+const { WebhookClient, escapeMarkdown } = require("discord.js");
 const { botOwnerId } = require("../../config.json");
 const Embed = require("../../system/structures/Embed");
 const permissions = require("../../data/permissions");
@@ -11,13 +11,17 @@ module.exports = async (message, args, command) => {
 		embeds: [
 			new Embed()
 				.setAuthor({ name: message.author.tag, iconURL: message.author.displayAvatarURL() })
-				.setTitle(message.guild.name)
+				.setTitle(command.help.name)
 				.setThumbnail(message.guild.iconURL())
 				.setDescription(`\`\`\`${message.content}\`\`\``)
 				.addFields([
 					{
+						name: "Сервер",
+						value: `**${escapeMarkdown(message.guild.name)}** / \`${message.guild.id}\``,
+					},
+					{
 						name: "Канал",
-						value: `**\`${message.channel.name}\`** / \`${message.channel.id}\``,
+						value: `**${escapeMarkdown(message.channel.name)}** / \`${message.channel.id}\``,
 					},
 				]),
 		],
