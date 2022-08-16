@@ -15,8 +15,8 @@ module.exports.run = async (message, args) => {
 		);
 	}
 
-	return message.reply({
-		content: `${message.author} даёт пощёчину ${member}`,
+	return message.channel.send({
+		content: `${message.author} даёт пощёчину ${member} ✋`,
 		embeds: [
 			new Embed().setImage(`attachment://${this.help.name}.gif`).setFooter({
 				text: `Хотите добавить свою гифку? Обратитесь на сервер поддержки
