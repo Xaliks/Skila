@@ -2,8 +2,9 @@ module.exports.run = async (message) => {
 	const ping = Date.now() - (message.editedTimestamp || message.createdTimestamp);
 
 	message.reply({
-		content: `Ответ от Discord: **\`${pingToEmoji(bot.ws.ping)} ${bot.ws.ping} мс.\`**
-Ответ на команды: **\`${pingToEmoji(ping)} ${ping} мс.\`**`,
+		content: `**__Пинг__**
+> Ответ от Discord: **\`${pingToEmoji(bot.ws.ping)} ${bot.ws.ping} мс.\`**
+> Ответ на команды: **\`${pingToEmoji(ping)} ${ping} мс.\`**`,
 	});
 };
 
