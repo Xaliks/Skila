@@ -19,7 +19,7 @@ module.exports.run = async (message, args) => {
 		content: `${message.author} даёт пощёчину ${member}`,
 		embeds: [
 			new Embed().setImage(`attachment://${this.help.name}.gif`).setFooter({
-				text: `Для добавления своей gif-картинки, Вы можете обратиться на сервер поддержки
+				text: `Хотите добавить свою гифку? Обратитесь на сервер поддержки
 ${botServerInvite}`,
 			}),
 		],
