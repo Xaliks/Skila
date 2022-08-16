@@ -15,7 +15,7 @@ module.exports.run = async (message) => {
 		);
 	}
 
-	return message.reply({
+	return message.channel.send({
 		embeds: [
 			new Embed().setDescription(`${message.author} самодовольно ухмыляется`).setImage(image),
 		],

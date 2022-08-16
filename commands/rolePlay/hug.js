@@ -25,7 +25,7 @@ module.exports.run = async (message, args) => {
 		);
 	}
 
-	return message.reply({
+	return message.channel.send({
 		embeds: [new Embed().setDescription(`${message.author} обнимает ${member}`).setImage(image)],
 	});
 };
